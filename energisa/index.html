@@ -388,7 +388,7 @@ body.em-sistema .casca { display: none; }
 .filtros {
   display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; align-items: flex-end;
 }
-.filtros select { width: auto; }
+.filtros select { width: auto; max-width: 100%; min-width: 0; text-overflow: ellipsis; }
 .busca { position: relative; flex: 1; min-width: 220px; max-width: 380px; }
 .busca svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--texto-3); width: 16px; height: 16px; pointer-events: none; }
 .busca input[type="search"], .busca input[type="text"] { padding-left: 36px; }
@@ -626,6 +626,90 @@ dialog.modal::backdrop { background: rgba(3,32,42,.5); backdrop-filter: blur(3px
   .tabela td:first-child { min-width: 210px; }
 }
 
+
+/* ---------------------------------------------------- ajustes da AT Aprofundamento */
+.barra-cronograma { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 8px; }
+.barra-cronograma .espaco { flex: 1; }
+.chip-peso { font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px; border: 1px solid transparent; }
+.chip-peso.ok { color: var(--ok); background: var(--ok-suave); border-color: #CBEBD9; }
+.chip-peso.alerta { color: var(--alerta); background: var(--alerta-suave); border-color: #F5DFB3; }
+.dica-cronograma { font-size: 12.5px; color: var(--texto-3); margin: 0 0 14px; }
+.link-atividade { background: none; border: 0; padding: 0; font: inherit; color: var(--texto); font-weight: 500; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--borda-forte); text-underline-offset: 3px; transition: color var(--t-rapida), text-decoration-color var(--t-rapida); }
+.link-atividade:hover { color: var(--marca); text-decoration-color: var(--marca); }
+dialog.modal.modal-medio { width: min(680px, calc(100vw - 24px)); }
+.vinculo { display: grid; grid-template-columns: minmax(0, 1fr) 84px 72px auto; gap: 8px; align-items: center; }
+.vinculo span { font-size: 12.5px; color: var(--texto-3); }
+.formulario .ajuda.largo, .formulario > .ajuda { grid-column: 1 / -1; }
+.opcoes-coluna { flex-direction: column; align-items: flex-start; }
+.opcoes-coluna label { height: auto; min-height: 36px; padding: 6px 12px; }
+dialog.modal.modal-largo { width: min(1080px, calc(100vw - 24px)); }
+.rede-envoltorio { overflow: auto; max-height: 62vh; border: 1px solid var(--borda); border-radius: var(--raio); background: var(--superficie-2); }
+.rede { display: block; }
+.r-no rect { fill: var(--superficie); stroke: var(--borda-forte); stroke-width: 1.2; }
+.r-no.marco rect { stroke: var(--petroleo-3); stroke-dasharray: 4 3; }
+.r-no.critica rect { stroke: var(--critico); stroke-width: 1.8; fill: #FFF8F6; }
+.r-nome { font: 600 11.5px var(--fonte); fill: var(--texto); }
+.r-dado { font: 400 10.5px var(--fonte); fill: var(--texto-3); }
+.r-aresta { fill: none; stroke: #9DB3BB; stroke-width: 1.4; }
+.r-aresta.critica { stroke: var(--critico); stroke-width: 1.8; }
+.r-seta { fill: #9DB3BB; }
+.r-tipo { font: 600 9.5px var(--fonte-num); fill: var(--texto-3); }
+
+.pb-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; padding: 18px 22px; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-g); box-shadow: var(--sombra-1); }
+.pb-topo h2 { font-size: 19px; letter-spacing: -.02em; }
+.pb-topo p { color: var(--texto-2); margin-top: 4px; font-size: 13.5px; }
+.pb-concluido { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11.5px; color: var(--texto-3); font-weight: 500; }
+.rosca { width: 78px; height: 78px; }
+.rosca-fundo { fill: none; stroke: var(--superficie-3); stroke-width: 9; }
+.rosca-valor { fill: none; stroke: var(--ciano); stroke-width: 9; stroke-linecap: round; }
+.rosca-texto { font: 600 15px var(--fonte-num); fill: var(--texto); }
+.pb-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.pb-card { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio-g); padding: 18px 20px; box-shadow: var(--sombra-1); min-width: 0; }
+.pb-card.largo { grid-column: 1 / -1; }
+.pb-titulo { display: flex; align-items: center; gap: 8px; font-size: 14.5px; font-weight: 600; margin-bottom: 6px; }
+.pb-destaque { font-size: 13px; color: var(--texto-2); }
+.pb-destaque strong { color: var(--texto); font-family: var(--fonte-num); }
+.pb-numeros { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12.5px; color: var(--texto-2); margin-bottom: 8px; }
+.pb-numeros strong { color: var(--texto); font-family: var(--fonte-num); font-weight: 600; }
+.pb-custos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; font-size: 12.5px; }
+.pb-custos dl { margin: 0; }
+.pb-custos dt { font-weight: 600; color: var(--texto); margin-bottom: 2px; }
+.pb-custos dd { margin: 0; color: var(--texto-2); }
+.farol { display: inline-block; width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 3px var(--superficie-3); }
+.farol.ok { background: var(--ok); } .farol.alerta { background: #D9A21B; } .farol.erro { background: var(--erro); }
+.grafico-linhas { width: 100%; height: auto; display: block; }
+.g-grade { stroke: var(--divisoria); stroke-width: 1; }
+.g-eixo { font: 400 11px var(--fonte); fill: var(--texto-3); }
+.g-hoje { stroke: var(--lima-escuro); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.g-linha { fill: none; stroke-width: 2.2; stroke-linejoin: round; stroke-linecap: round; }
+.g-linha.l-prev { stroke: var(--petroleo); }
+.g-linha.l-real { stroke: var(--ciano); stroke-width: 2.6; }
+.g-linha.l-proj { stroke: var(--ciano); stroke-dasharray: 6 5; opacity: .75; }
+.legenda-linhas { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--texto-2); margin-top: 4px; }
+.legenda-linhas span { display: inline-flex; align-items: center; gap: 6px; }
+.legenda-linhas i { display: inline-block; width: 18px; height: 0; border-top: 2.5px solid; }
+.legenda-linhas i.l-prev { border-color: var(--petroleo); }
+.legenda-linhas i.l-real { border-color: var(--ciano); }
+.legenda-linhas i.l-proj { border-color: var(--ciano); border-top-style: dashed; }
+.velocimetros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 6px; }
+.velocimetro { display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 12.5px; }
+.velocimetro strong { font-weight: 600; color: var(--texto); }
+.velocimetro .num { font-family: var(--fonte-num); font-size: 12.5px; color: var(--texto-2); }
+.velocimetro svg { width: 100%; max-width: 150px; height: auto; }
+.v-ruim, .v-alerta, .v-bom { fill: none; stroke-width: 13; }
+.v-ruim { stroke: #E2735F; } .v-alerta { stroke: #E9C24A; } .v-bom { stroke: #3E9A6A; }
+.v-ponteiro { stroke: var(--texto); stroke-width: 3; stroke-linecap: round; }
+.v-eixo { fill: var(--texto); }
+.ip-barras .b.media { background: var(--petroleo-3); }
+.tabela-datas { font-size: 13px; }
+.tabela-saude td:first-child { min-width: 260px; }
+.rolagem-x { overflow-x: auto; }
+.tabela-datas td, .tabela-datas th { padding: 10px 12px; }
+@media (max-width: 1000px) { .pb-grade { grid-template-columns: 1fr; } .pb-custos { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .velocimetros { grid-template-columns: 1fr; } .pb-topo { flex-direction: column; align-items: flex-start; } .vinculo { grid-template-columns: 1fr 1fr; } }
+
+.consideracoes { background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio); padding: 14px 16px; margin-bottom: 12px; font-size: 13.5px; color: var(--texto-2); }
+.consideracoes strong { display: block; color: var(--texto); margin-bottom: 4px; }
 /* ---------------------------------------------------- movimento reduzido */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
@@ -718,6 +802,7 @@ dialog.modal::backdrop { background: rgba(3,32,42,.5); backdrop-filter: blur(3px
     </div>
 
     <div class="painel-aba" data-painel="cron">
+      <div data-render="barraCronograma"></div>
       <div class="filtros">
         <div class="campo" data-modulo="2" style="min-width:280px">
           <label for="f-visao">Visão do cronograma</label>
@@ -853,6 +938,7 @@ dialog.modal::backdrop { background: rgba(3,32,42,.5); backdrop-filter: blur(3px
   <div class="filtros">
     <select data-filtro="pfStatus" style="width:auto"><option value="">Todos os status</option><option>Em planejamento</option><option>Em execução</option><option>Paralisado</option><option>Concluído</option></select>
     <select data-filtro="pfUnidade" style="width:auto"><option value="">Todas as unidades</option><option>Distribuição MG</option><option>Distribuição MT</option><option>Distribuição MS</option><option>Transmissão</option><option>Geração solar</option><option>Inovação</option></select>
+    <select data-filtro="pfCliente" style="width:auto"><option value="">Todos os clientes</option><option>Grupo Energisa</option><option>Transmissora Pantanal</option><option>Transmissora Rio Claro</option><option>Solar Cerrado Energia</option><option>Agroindustrial Vale Verde</option><option>Mineração Serra Alta</option><option>Usina Santa Helena</option><option>Polo Industrial Norte</option><option>Cooperativa Elétrica Sul</option></select>
     <select data-filtro="pfPrograma" style="width:auto"><option value="">Todos os programas</option><option>Expansão da rede</option><option>Substituição de ativos</option><option>Leilões de transmissão</option><option>Novos negócios</option></select>
     <select data-filtro="pfTipo" style="width:auto"><option value="">Todas as tipologias</option><option>Subestação</option><option>Linha de transmissão</option><option>Energia solar</option><option>Novo produto</option></select>
     <select data-filtro="pfPeriodo" style="width:auto"><option value="">Término em qualquer ano</option><option>2026</option><option>2027</option><option>2028</option></select>
@@ -871,6 +957,13 @@ dialog.modal::backdrop { background: rgba(3,32,42,.5); backdrop-filter: blur(3px
       <tbody data-render="tabelaPortfolio"></tbody>
     </table>
   </div>
+</section>
+
+<section class="tela" data-tela="painel-bordo" data-titulo="Painel de Bordo" data-perfis="gp pmo executivo" data-modulo="2" data-menu="Painel de Bordo" data-icone="grafico">
+  <div class="cabecalho-tela"><p>Saúde dos projetos pelo IP do DN 01. Filtre por unidade, cliente ou projeto; com um projeto só, o painel mostra a página 1 do Relatório de Acompanhamento.</p>
+    <div class="acoes"><button class="botao" type="button" data-modal="modal-personalizar" data-perfis="pmo">Personalizar painel</button><button class="botao primario" type="button" data-toast="Painel de Bordo gerado em PDF com os filtros aplicados">Gerar PDF</button></div></div>
+  <div class="filtros" data-render="filtrosPainel"></div>
+  <div data-render="painelBordo"></div>
 </section>
 
 <section class="tela" data-tela="paineis" data-titulo="Painéis do portfólio" data-perfis="pmo executivo" data-modulo="2" data-menu="Painéis" data-icone="alerta">
@@ -923,7 +1016,7 @@ dialog.modal::backdrop { background: rgba(3,32,42,.5); backdrop-filter: blur(3px
 </div>
 
 <dialog class="modal" id="modal-novo-projeto">
-  <form data-acao="criarProjeto" data-toast="Projeto criado a partir do tipo escolhido">
+  <form data-acao="criarProjeto">
     <div class="modal-cabecalho"><h2>Novo projeto</h2><button class="botao fantasma pequeno" type="button" data-fechar>Fechar</button></div>
     <div class="modal-corpo formulario">
       <div class="campo largo"><label for="np-nome">Nome do projeto</label><input id="np-nome" name="nome" required placeholder="Ex.: SE Monte Alegre 138 kV · ampliação"></div>
@@ -931,6 +1024,11 @@ dialog.modal::backdrop { background: rgba(3,32,42,.5); backdrop-filter: blur(3px
         <select id="np-tipo" name="template"><option>Subestação nova</option><option>Ampliação de subestação</option><option>Substituição de transformador</option><option>Linha de transmissão</option><option>Usina solar</option><option>Novo produto</option></select></div>
       <div class="campo"><label for="np-unidade">Unidade</label>
         <select id="np-unidade" name="unidade"><option>Distribuição MG</option><option>Distribuição MT</option><option>Distribuição MS</option><option>Transmissão</option><option>Geração solar</option><option>Inovação</option></select></div>
+      <div class="campo"><label for="np-cliente">Cliente</label>
+        <select id="np-cliente" name="cliente"><option>Grupo Energisa</option><option>Transmissora Pantanal</option><option>Transmissora Rio Claro</option><option>Solar Cerrado Energia</option><option>Agroindustrial Vale Verde</option><option>Mineração Serra Alta</option><option>Usina Santa Helena</option><option>Polo Industrial Norte</option><option>Cooperativa Elétrica Sul</option></select></div>
+      <div class="campo"><label for="np-origem">Cronograma inicial</label>
+        <select id="np-origem" name="inicioCron"><option value="modelo">Usar o modelo do tipo de projeto</option><option value="importar">Importar um arquivo do MS Project</option><option value="branco">Começar em branco</option></select></div>
+      <div class="campo largo"><label>Arquivo do MS Project (.mpp ou .xml)</label><div class="upload" data-arquivo="cronograma-se-monte-alegre.mpp"><svg class="icone" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg><span>Só se for importar: clique para escolher o arquivo</span></div></div>
       <div class="campo"><label for="np-inicio">Início previsto</label><input id="np-inicio" name="inicio" type="date" required></div>
       <div class="campo"><label for="np-orc">Orçamento aprovado (R$)</label><input id="np-orc" name="orcamento" type="number" min="0" step="1000" placeholder="0"></div>
     </div>
@@ -951,7 +1049,7 @@ dialog.modal::backdrop { background: rgba(3,32,42,.5); backdrop-filter: blur(3px
 </dialog>
 
 <dialog class="modal" id="modal-lb">
-  <form data-acao="salvarLB" data-toast="Linha de base salva">
+  <form data-acao="salvarLB">
     <div class="modal-cabecalho"><h2>Salvar linha de base</h2><button class="botao fantasma pequeno" type="button" data-fechar>Fechar</button></div>
     <div class="modal-corpo formulario">
       <div class="campo largo" data-render="proximaLB"></div>
@@ -965,7 +1063,7 @@ dialog.modal::backdrop { background: rgba(3,32,42,.5); backdrop-filter: blur(3px
   <form data-acao="copiarPacote" data-toast="Pacote copiado para este cronograma">
     <div class="modal-cabecalho"><h2>Copiar pacote de atividades</h2><button class="botao fantasma pequeno" type="button" data-fechar>Fechar</button></div>
     <div class="modal-corpo formulario">
-      <div class="campo largo"><label for="cp-origem">Copiar do projeto</label><select id="cp-origem" name="origem" data-render="opcoesProjetosOrigem"></select></div>
+      <div class="campo largo"><label for="cp-origem">Copiar do projeto</label><select id="cp-origem" name="inicioCron" data-render="opcoesProjetosOrigem"></select></div>
       <div class="campo largo"><label for="cp-pacote">Pacote</label>
         <select id="cp-pacote" name="pacote"><option value="4">Obras civis</option><option value="5">Montagem eletromecânica</option><option value="6">Comissionamento</option><option value="3">Suprimentos</option></select></div>
       <div class="campo largo"><label>Levar junto</label>
@@ -1017,6 +1115,7 @@ dialog.modal::backdrop { background: rgba(3,32,42,.5); backdrop-filter: blur(3px
       <div class="campo"><label for="sm-prazo">Impacto no prazo (dias)</label><input id="sm-prazo" name="impPrazo" type="number" value="0"></div>
       <div class="campo"><label for="sm-custo">Impacto no custo (R$)</label><input id="sm-custo" name="impCusto" type="number" value="0" step="1000"></div>
       <div class="campo largo"><label for="sm-just">Justificativa</label><textarea id="sm-just" name="just" required></textarea></div>
+      <div class="campo largo"><div class="opcoes"><label><input type="checkbox" name="rebaseline" value="sim"> Esta mudança exige nova linha de base</label></div><span class="ajuda">Quando o PMO aprovar, a nova linha de base é salva automaticamente com o número da solicitação.</span></div>
     </div>
     <div class="modal-rodape"><button class="botao" type="button" data-fechar>Cancelar</button><button class="botao primario" type="submit">Enviar para aprovação</button></div>
   </form>
@@ -1044,6 +1143,52 @@ dialog.modal::backdrop { background: rgba(3,32,42,.5); backdrop-filter: blur(3px
       <div class="campo"><label for="cf-onde">Aparece em</label><select id="cf-onde" name="onde"><option>Tarefa do cronograma</option><option>Projeto</option><option>Recurso</option></select></div>
     </div>
     <div class="modal-rodape"><button class="botao" type="button" data-fechar>Cancelar</button><button class="botao primario" type="submit">Criar campo</button></div>
+  </form>
+</dialog>
+
+
+<dialog class="modal modal-medio" id="modal-atividade">
+  <form data-acao="salvarAtividade" data-toast="Cronograma atualizado e recalculado">
+    <div class="modal-cabecalho"><h2>Atividade do cronograma</h2><button class="botao fantasma pequeno" type="button" data-fechar>Fechar</button></div>
+    <div class="modal-corpo formulario" data-render="formAtividade"></div>
+    <div class="modal-rodape"><button class="botao" type="button" data-fechar>Cancelar</button><button class="botao primario" type="submit">Salvar e recalcular</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="modal-importar">
+  <form data-acao="importarCronograma">
+    <div class="modal-cabecalho"><h2>Importar cronograma do MS Project</h2><button class="botao fantasma pequeno" type="button" data-fechar>Fechar</button></div>
+    <div class="modal-corpo formulario">
+      <div class="campo largo"><label>Arquivo</label><div class="upload" data-arquivo="banco-de-capacitores.mpp"><svg class="icone" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg><span>Clique para escolher um arquivo .mpp ou .xml do MS Project</span></div></div>
+      <div class="campo largo"><label>O que fazer com o arquivo</label><div class="opcoes"><label><input type="radio" name="modo" value="pacote" checked> Acrescentar como um pacote novo</label><label><input type="radio" name="modo" value="substituir"> Substituir o cronograma inteiro</label></div></div>
+      <div class="campo largo"><label>Trazer do arquivo</label><div class="opcoes"><label><input type="checkbox" name="vinculos" value="sim" checked> Vínculos</label><label><input type="checkbox" name="calendarios" value="sim" checked> Calendários</label><label><input type="checkbox" name="recursos" value="sim" checked> Recursos</label><label><input type="checkbox" name="campos" value="sim" checked> Campos personalizados</label></div>
+        <span class="ajuda">Colunas do arquivo que ainda não existem na plataforma aparecem para o administrador criar como campo personalizado.</span></div>
+    </div>
+    <div class="modal-rodape"><button class="botao" type="button" data-fechar>Cancelar</button><button class="botao primario" type="submit">Importar</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal" id="modal-exportar">
+  <form data-acao="exportarCronograma">
+    <div class="modal-cabecalho"><h2>Exportar cronograma</h2><button class="botao fantasma pequeno" type="button" data-fechar>Fechar</button></div>
+    <div class="modal-corpo formulario">
+      <div class="campo largo"><label>Formato</label><div class="opcoes opcoes-coluna"><label><input type="radio" name="formato" value="mpp" checked> MS Project (.mpp)</label><label><input type="radio" name="formato" value="xml"> MS Project XML (.xml)</label><label><input type="radio" name="formato" value="xlsx"> Excel (.xlsx)</label></div></div>
+      <div class="campo largo"><label>Levar junto</label><div class="opcoes"><label><input type="checkbox" name="lb" value="sim" checked> Linha de base vigente</label><label><input type="checkbox" name="recursos" value="sim" checked> Recursos</label><label><input type="checkbox" name="calendarios" value="sim" checked> Calendários</label><label><input type="checkbox" name="campos" value="sim" checked> Campos personalizados</label></div></div>
+    </div>
+    <div class="modal-rodape"><button class="botao" type="button" data-fechar>Cancelar</button><button class="botao primario" type="submit">Gerar arquivo</button></div>
+  </form>
+</dialog>
+
+<dialog class="modal modal-largo" id="modal-rede">
+  <div class="modal-cabecalho"><h2>Rede lógica do cronograma</h2><button class="botao fantasma pequeno" type="button" data-fechar>Fechar</button></div>
+  <div class="modal-corpo" data-render="redeLogica"></div>
+</dialog>
+
+<dialog class="modal" id="modal-personalizar">
+  <form data-acao="personalizarPainel" data-toast="Painel de Bordo atualizado">
+    <div class="modal-cabecalho"><h2>Personalizar o Painel de Bordo</h2><button class="botao fantasma pequeno" type="button" data-fechar>Fechar</button></div>
+    <div class="modal-corpo formulario" data-render="formPersonalizar"></div>
+    <div class="modal-rodape"><button class="botao" type="button" data-fechar>Cancelar</button><button class="botao primario" type="submit">Aplicar</button></div>
   </form>
 </dialog>
 
@@ -1379,8 +1524,8 @@ const PRODUTO = {
 };
 
 const MODULOS = [
-  { numero: 1, nome: 'Cronogramas fora do Project Server', descricao: 'Os projetos ativos migrados, com cronograma completo, linhas de base, riscos, problemas, mudanças, lições e documentos, e a exportação para o MS Project.' },
-  { numero: 2, nome: 'Status, RA e portfólio', descricao: 'O status mensal com o IP calculado, o Relatório de Acompanhamento em PDF, custos, capacidade de recursos e a visão consolidada do portfólio.', semTela: ['Fluxo de dados contínuo para o Power BI corporativo.'] },
+  { numero: 1, nome: 'Cronogramas fora do Project Server', descricao: 'Os projetos ativos migrados, com cronograma montado na própria plataforma (atividades, vínculos, calendários, recursos, rede lógica e caminho crítico), importação e exportação do MS Project, linhas de base, riscos, problemas, mudanças, lições e documentos.' },
+  { numero: 2, nome: 'Status, RA e portfólio', descricao: 'O status mensal com o IP calculado, o Painel de Bordo com filtros por unidade, cliente e projeto, o Relatório de Acompanhamento em PDF, custos, capacidade de recursos e a visão consolidada do portfólio.', semTela: ['Fluxo de dados contínuo para o Power BI corporativo.'] },
   { numero: 3, nome: 'P&D ANEEL e estratégia', descricao: 'Os projetos regulatórios de P&D com subprojetos e custos por rubrica, os apontamentos de horas e a gestão estratégica com indicadores.', semTela: ['Envio de e-mail automático para pendências e aprovações.', 'Carga de indicadores a partir de fontes externas.'] }
 ];
 
@@ -1419,7 +1564,7 @@ const MODELO = [
   { eap: '2.3', nome: 'Entrega 1 · projeto executivo aprovado', marco: true, ini: 75, dur: 0, pred: '2.2FS', rec: '', cal: 'Padrão 5x2', peso: 15, critica: true },
   { eap: '3', nome: 'Suprimentos', resumo: true },
   { eap: '3.1', nome: 'Compra do transformador de potência', ini: 40, dur: 150, pred: '2.1FS+10d', rec: 'Suprimentos; Eng. elétrica', cal: 'Padrão 5x2', critica: true, custo: 40 },
-  { eap: '3.2', nome: 'Compra de painéis e cabos', ini: 90, dur: 70, pred: '2.2SS+15d', rec: 'Suprimentos', cal: 'Padrão 5x2', custo: 15 },
+  { eap: '3.2', nome: 'Compra de painéis e cabos', ini: 90, dur: 70, pred: '2.2FS+15d', rec: 'Suprimentos', cal: 'Padrão 5x2', custo: 15 },
   { eap: '3.3', nome: 'Entrega 2 · equipamentos no canteiro', marco: true, ini: 190, dur: 0, pred: '3.1FS; 3.2FS', rec: '', cal: 'Padrão 5x2', peso: 20, critica: true },
   { eap: '4', nome: 'Obras civis', resumo: true },
   { eap: '4.1', nome: 'Terraplenagem', ini: 80, dur: 30, pred: '2.2FS+5d', rec: 'Empreiteira civil; Fiscal de obra', cal: 'Obra 6x1', custo: 6 },
@@ -1595,26 +1740,6 @@ const RENDER = {
     }).join('');
   },
 
-  cabecalhoProjeto() {
-    const p = projeto(app.params.id);
-    const ini = inicioDe(p);
-    return `<div class="cabecalho-tela">
-      <div><h1>${p.nome} ${app.status(p.status)}</h1><dl class="ficha"><div><dt>Código</dt><dd>${p.id}</dd></div><div><dt>Tipologia</dt><dd>${p.tipo}</dd></div><div><dt>Unidade</dt><dd>${p.unidade}</dd></div><div><dt>Gerente do projeto</dt><dd>${p.gp}</dd></div></dl></div>
-      <div class="acoes" data-perfis="gp pmo">
-        <button class="botao fantasma" type="button" data-toast="Cronograma exportado no formato do MS Project">Exportar para o MS Project</button>
-        <button class="botao" type="button" data-modal="modal-copiar" data-id="${p.id}">Copiar pacote</button>
-        <button class="botao" type="button" data-modal="modal-lb" data-id="${p.id}">Salvar linha de base</button>
-        <button class="botao primario" type="button" data-modal="modal-avanco" data-id="${p.id}">Atualizar avanço</button>
-      </div>
-    </div>
-    <div class="numeros" style="margin-bottom:16px">
-      <div><div class="rotulo">Início LB</div><div class="valor">${app.data(ini)}</div></div>
-      <div><div class="rotulo">Término LB</div><div class="valor">${app.data(somaDias(ini, DURACAO))}</div></div>
-      <div><div class="rotulo">Término projetado</div><div class="valor">${app.data(somaDias(ini, DURACAO + p.atraso))}</div><div class="nota ${p.atraso ? 'ruim' : 'bom'}">${p.atraso ? p.atraso + ' dias de desvio' : 'sem desvio'}</div></div>
-      <div><div class="rotulo">% concluído</div><div class="valor">${pct(concluido(p.id))}</div><div class="nota">pelo peso das entregas</div></div>
-      <div><div class="rotulo">Orçamento aprovado</div><div class="valor">${milhoes(p.orc)}</div></div>
-    </div>`;
-  },
 
   cronograma() {
     const p = projeto(app.params.id), ini = inicioDe(p), visao = app.filtro('visao');
@@ -1660,7 +1785,8 @@ const RENDER = {
       const fimProj0 = somaDias(ini, t.ini + t.dur + t.atraso);
       const inicio = t.marco ? fimProj0 : somaDias(ini, t.ini + (t.pct === 100 ? 0 : p.atraso));
       const fimLB = somaDias(ini, t.ini + t.dur), fimProj = somaDias(ini, t.ini + t.dur + t.atraso);
-      const nome = `${t.critica ? '<span class="tag-critica" title="Caminho crítico">C</span>' : ''}${t.nome}`;
+      const rotulo = `${t.critica ? '<span class="tag-critica" title="Caminho crítico">C</span>' : ''}${t.nome}`;
+      const nome = `<button class="link-atividade" type="button" data-modal="modal-atividade" data-id="${p.id}" data-eap="${t.eap}" data-perfis="gp pmo">${rotulo}</button><span data-perfis="membro executivo admin">${rotulo}</span>`;
       const cls = t.marco ? ' class="marco-linha"' : '';
       if (visao === 'prazo') return `<tr${cls}><td>${t.eap}</td><td class="nome-atividade">${nome}</td><td>${app.data(fimLB)}</td><td>${app.data(t.fimReal || fimProj)}</td><td class="num ${t.atraso ? 'texto-erro' : ''}">${t.atraso}</td><td class="num">${t.pct}%</td><td class="gantt-cel">${gantt(t)}</td></tr>`;
       if (visao === 'custo') {
@@ -1681,26 +1807,7 @@ const RENDER = {
     return `<span><i class="l-feito"></i>Avanço realizado</span><span><i class="l-crit"></i>Caminho crítico</span><span><i class="l-lb"></i>Linha de base</span><span><i class="l-marco"></i>Entrega</span><span><i class="l-hoje"></i>Data de status</span><span>Dependências: FS término-início, SS início-início, FF término-término, SF início-término</span>`;
   },
 
-  linhasBase() {
-    const p = projeto(app.params.id), ini = inicioDe(p);
-    if (!DADOS.lbs[p.id]) {
-      DADOS.lbs[p.id] = [{ n: 0, data: ini, por: p.gp, motivo: 'Linha de base inicial aprovada na abertura', fim: somaDias(ini, DURACAO), custo: p.orc }];
-      if (p.id === 'PJE2026-04') DADOS.lbs[p.id].push({ n: 1, data: app.diasAtras(44), por: 'Camila Duarte', motivo: 'Rebaseline após a SM-02 (reforço das bases)', fim: somaDias(ini, DURACAO + 6), custo: p.orc + 185000 });
-    }
-    const lbs = DADOS.lbs[p.id];
-    const real = somaDias(ini, DURACAO + p.atraso);
-    return `<p class="texto-2" style="margin-bottom:12px">${lbs.length} de 10 linhas de base usadas. A comparação com o realizado usa sempre a linha de base vigente, a última da lista.</p>
-      <div class="tabela-envoltorio"><table class="tabela"><thead><tr><th>Linha de base</th><th>Salva em</th><th>Por</th><th>Motivo</th><th>Término</th><th class="num">Custo</th><th>Término projetado hoje</th></tr></thead><tbody>
-      ${lbs.map(l => `<tr><td class="forte">LB${l.n}</td><td>${app.data(l.data)}</td><td>${l.por}</td><td>${l.motivo}</td><td>${app.data(l.fim)}</td><td class="num">${app.moeda(l.custo)}</td><td>${app.data(real)}</td></tr>`).join('')}
-      </tbody></table></div>`;
-  },
 
-  proximaLB() {
-    const p = projeto(app.params.id);
-    RENDER.linhasBase();
-    const n = DADOS.lbs[p.id].length;
-    return `<label>Linha de base</label><div class="texto-2">Será salva como <strong>LB${n}</strong>. Restam ${10 - n} das 10 disponíveis neste projeto.</div>`;
-  },
 
   riscosProjeto() {
     const p = projeto(app.params.id);
@@ -1724,15 +1831,6 @@ const RENDER = {
     </tbody></table>`;
   },
 
-  mudancasProjeto() {
-    const p = projeto(app.params.id);
-    const lista = DADOS.mudancas.filter(r => r.proj === p.id);
-    if (!lista.length) return app.vazio('Nenhuma solicitação de mudança', 'O gerente do projeto abre a solicitação e o PMO aprova.');
-    return `<table class="tabela"><thead><tr><th>Solicitação</th><th class="num">Impacto no prazo</th><th class="num">Impacto no custo</th><th>Aberta por</th><th>Decisão</th><th>Status</th><th></th></tr></thead><tbody>
-      ${lista.map(r => `<tr><td><span class="forte">${r.desc}</span><span class="sub">${r.id} · ${r.just}</span></td><td class="num">${r.impPrazo} dias</td><td class="num">${app.moeda(r.impCusto)}</td><td>${r.por}<span class="sub">${app.data(r.data)}</span></td><td>${r.decisor || ''}</td><td>${app.status(r.status)}</td>
-        <td>${r.status === 'Em aprovação' ? `<span class="acoes" data-perfis="pmo"><button class="botao pequeno" type="button" data-acao="decidirMudanca" data-sm="${r.id}" data-decisao="Reprovada" data-toast="Solicitação reprovada">Reprovar</button><button class="botao primario pequeno" type="button" data-acao="decidirMudanca" data-sm="${r.id}" data-decisao="Aprovada" data-toast="Solicitação aprovada">Aprovar</button></span>` : ''}</td></tr>`).join('')}
-    </tbody></table>`;
-  },
 
   licoesProjeto() {
     const p = projeto(app.params.id), busca = app.filtro('buscaLicao');
@@ -1808,31 +1906,7 @@ const RENDER = {
     return `<div class="cabecalho-tela"><div><h1>${p.nome}</h1><dl class="ficha"><div><dt>Código</dt><dd>${p.id}</dd></div><div><dt>Gerente do projeto</dt><dd>${p.gp}</dd></div><div><dt>Departamento</dt><dd>${p.unidade}</dd></div><div><dt>Data de status</dt><dd>${mes}</dd></div></dl></div>
       <div class="acoes"><button class="botao primario" type="button" data-toast="RA gerado em PDF com as três seções">Gerar PDF</button></div></div>
 
-      <div class="secao"><div class="secao-titulo">Painel de Bordo</div>
-        <div class="numeros" style="margin-bottom:16px">
-          <div><div class="rotulo">IP do mês</div><div class="valor">${farolIP(i.ip)}</div></div>
-          <div><div class="rotulo">Aderência à metodologia</div><div class="valor">${pct(p.aderencia)}</div></div>
-          <div><div class="rotulo">% concluído</div><div class="valor">${pct(concluido(p.id))}</div></div>
-          <div><div class="rotulo">Desvio de entregas</div><div class="valor">${pct(i.desvEntrega, 2)}</div></div>
-          <div><div class="rotulo">Desvio de prazo</div><div class="valor">${pct(i.desvPrazo, 2)}</div></div>
-          <div><div class="rotulo">Desvio de custo</div><div class="valor">${pct(i.desvCusto, 2)}</div></div>
-        </div>
-        <div class="grade-2">
-          <div>${barrasIP(p)}</div>
-          <dl class="dados">
-            <div><dt>Início LB</dt><dd>${app.data(ini)}</dd></div>
-            <div><dt>Fim LB</dt><dd>${app.data(somaDias(ini, DURACAO))}</dd></div>
-            <div><dt>Início projetado</dt><dd>${app.data(ini)}</dd></div>
-            <div><dt>Fim projetado</dt><dd>${app.data(somaDias(ini, DURACAO + p.atraso))}</dd></div>
-            <div><dt>Desvio do prazo ao término</dt><dd>${p.atraso} dias</dd></div>
-            <div><dt>Custo até a data de status (LB)</dt><dd>${app.moeda(i.finLB / 100 * p.orc)}</dd></div>
-            <div><dt>Contabilizado</dt><dd>${app.moeda(i.finReal / 100 * p.orc)}</dd></div>
-            <div><dt>Variação até a data de status</dt><dd>${app.moeda((i.finLB - i.finReal) / 100 * p.orc)}</dd></div>
-            <div><dt>Custo ao término (LB)</dt><dd>${app.moeda(p.orc)}</dd></div>
-            <div><dt>Custo ao término (atual)</dt><dd>${app.moeda(p.orc * (1 + p.desvCusto))}</dd></div>
-          </dl>
-        </div>
-      </div>
+      <div class="secao"><div class="secao-titulo">Painel de Bordo</div>${painelBordoHTML([p], { ra: true })}</div>
 
       <div class="secao"><div class="secao-titulo">Plano de Medidas · ${anoAtual()}</div>
         <div class="tabela-envoltorio"><table class="tabela tabela-medidas"><thead><tr><th>Indicador</th><th>Unid.</th><th class="num">Meta p/ ano</th><th></th>${meses.map(m => `<th class="num">${MESES[m]}</th>`).join('')}</tr></thead><tbody>
@@ -1840,7 +1914,9 @@ const RENDER = {
           ${linha('Desvio do prazo', '%', '0', zero, m => val(m, x => app.numero(x.desvPrazo, 2)))}
           ${linha('Desvio de custos', '%', '0', zero, m => val(m, x => app.numero(x.desvCusto, 2)))}
           ${linha('Avanço da entrega', '%', '100', m => val(m, x => app.numero(x.lb, 2)), m => val(m, x => app.numero(x.real, 2)))}
+          ${linha('Desvio no avanço físico', 'dias', '0', m => diaDoMes(p, m) < 0 ? '' : '0', m => val(m, x => app.numero(x.atrasoDias)))}
           ${linha('Avanço financeiro', '%', '100', m => val(m, x => app.numero(x.finLB, 2)), m => val(m, x => app.numero(x.finReal, 2)))}
+          ${linha('Custo desembolsado', 'R$ mil', app.numero(p.orc / 1000), m => val(m, x => app.numero(x.finLB / 100 * p.orc / 1000)), m => val(m, x => app.numero(x.finReal / 100 * p.orc / 1000)))}
           ${linha('Indicador ponderado', '%', '100', m => diaDoMes(p, m) < 0 ? '' : '100,00', m => val(m, x => app.numero(x.ip, 2)))}
         </tbody></table></div>
       </div>
@@ -1860,6 +1936,7 @@ const RENDER = {
         <div class="tabela-envoltorio" style="margin-bottom:12px"><table class="tabela"><thead><tr><th>Lições aprendidas</th><th>Ação</th><th>Aspecto</th><th>Impacto</th></tr></thead><tbody>
           ${licoes.length ? licoes.map(l => `<tr><td>${l.desc}</td><td>${l.acao}</td><td>${l.aspecto}</td><td>${l.impacto}</td></tr>`).join('') : '<tr><td colspan="4" class="texto-3">Sem lições no mês.</td></tr>'}
         </tbody></table></div>
+        <div class="consideracoes"><strong>Considerações</strong><p>${CONSIDERACOES(p)}</p></div>
         <div class="tabela-envoltorio"><table class="tabela"><thead><tr><th>Escopo e entregas</th><th class="num">Peso</th><th>Fim LB</th><th>Fim projetado</th><th>Fim real</th><th>Status</th></tr></thead><tbody>
           ${entregas.map(t => t.resumo ? `<tr class="resumo"><td colspan="6">${t.eap} · ${t.nome}</td></tr>` : `<tr><td>${t.eap} · ${t.nome}</td><td class="num">${t.peso ? t.peso + '%' : ''}</td><td>${app.data(somaDias(ini, t.ini))}</td><td>${app.data(somaDias(ini, t.ini + t.atraso))}</td><td>${t.fimReal ? app.data(t.fimReal) : ''}</td><td>${t.fimReal ? `<span class="pill ${t.atraso > 0 ? 'erro' : 'ok'}">${t.atraso > 0 ? 'Fora do prazo' : 'No prazo'}</span>` : ''}</td></tr>`).join('')}
         </tbody></table></div>
@@ -1966,11 +2043,6 @@ const RENDER = {
     return EQUIPES.slice(0, 4).map(e => `<div class="barra-linha"><span>${e.nome}</span><div class="progresso"><span style="width:${Math.min(100, e.dem / e.cap * 100)}%;${e.dem > e.cap ? 'background:var(--erro)' : ''}"></span></div><span class="valor">${pct(e.dem / e.cap * 100)}</span></div>`).join('');
   },
 
-  tabelaPortfolio() {
-    const l = filtrarPortfolio();
-    if (!l.length) return `<tr><td colspan="6">${app.vazio('Nenhum projeto com esses filtros', 'Limpe um dos filtros.')}</td></tr>`;
-    return l.map(p => `<tr data-ir="projeto" data-id="${p.id}"><td><span class="forte">${p.nome}</span><span class="sub">${p.id} · ${p.tipo}</span></td><td>${p.unidade}</td><td>${p.programa}</td><td class="num">${milhoes(p.orc)}</td><td class="num">${farolIP(indicadores(p).ip)}</td><td>${app.status(p.status)}</td></tr>`).join('');
-  },
 
   painelRiscos() {
     const l = DADOS.riscos.filter(r => r.status === 'Ativo').sort((a, b) => exposicao(b) - exposicao(a));
@@ -2030,7 +2102,142 @@ const RENDER = {
       <div class="tabela-envoltorio"><table class="tabela"><thead><tr><th>Perspectiva</th><th>Objetivo estratégico</th><th>Indicador</th><th>Frequência</th><th class="num">Meta</th><th class="num">Resultado</th><th>Farol</th></tr></thead><tbody>
       ${obj.map(o => `<tr><td>${o[0]}</td><td class="forte">${o[1]}</td><td>${o[2]}</td><td>${o[3]}</td><td class="num">${o[4]}</td><td class="num">${o[5]}</td><td>${app.status(o[6])}</td></tr>`).join('')}
       </tbody></table></div>`;
+  },
+
+  cabecalhoProjeto() {
+    const p = projeto(app.params.id), ini = inicioDe(p);
+    return `<div class="cabecalho-tela">
+      <div><h1>${p.nome} ${app.status(p.status)}</h1><dl class="ficha"><div><dt>Código</dt><dd>${p.id}</dd></div><div><dt>Tipologia</dt><dd>${p.tipo}</dd></div><div><dt>Unidade</dt><dd>${p.unidade}</dd></div><div><dt>Cliente</dt><dd>${p.cliente}</dd></div><div><dt>Gerente do projeto</dt><dd>${p.gp}</dd></div></dl>
+      ${p.notaCron ? `<p class="texto-3" style="margin-top:8px">${p.notaCron}</p>` : ''}</div>
+      <div class="acoes" data-perfis="gp pmo">
+        <button class="botao fantasma" type="button" data-modal="modal-exportar" data-id="${p.id}">Exportar para o MS Project</button>
+        <button class="botao" type="button" data-modal="modal-lb" data-id="${p.id}" data-perfis="pmo">Salvar linha de base</button>
+        <button class="botao primario" type="button" data-modal="modal-avanco" data-id="${p.id}">Atualizar avanço</button>
+      </div>
+    </div>
+    <div class="numeros" style="margin-bottom:16px">
+      <div><div class="rotulo">Início LB</div><div class="valor">${app.data(ini)}</div></div>
+      <div><div class="rotulo">Término LB</div><div class="valor">${app.data(somaDias(ini, DURACAO))}</div></div>
+      <div><div class="rotulo">Término projetado</div><div class="valor">${app.data(somaDias(ini, DURACAO + p.atraso))}</div><div class="nota ${p.atraso ? 'ruim' : 'bom'}">${p.atraso ? p.atraso + ' dias de desvio' : 'sem desvio'}</div></div>
+      <div><div class="rotulo">% concluído</div><div class="valor">${pct(concluido(p.id))}</div><div class="nota">pelo peso das entregas</div></div>
+      <div><div class="rotulo">Orçamento aprovado</div><div class="valor">${milhoes(p.orc)}</div></div>
+    </div>`;
+  },
+
+  barraCronograma() {
+    const p = projeto(app.params.id), soma = somaPesos(p.id);
+    return `<div class="barra-cronograma">
+      <div class="acoes" data-perfis="gp pmo">
+        <button class="botao primario pequeno" type="button" data-modal="modal-atividade" data-id="${p.id}">Inserir atividade</button>
+        <button class="botao pequeno" type="button" data-modal="modal-importar" data-id="${p.id}">Importar do MS Project</button>
+        <button class="botao pequeno" type="button" data-modal="modal-copiar" data-id="${p.id}">Copiar pacote de outro projeto</button>
+      </div>
+      <span class="espaco"></span>
+      <button class="botao fantasma pequeno" type="button" data-modal="modal-rede" data-id="${p.id}">Ver rede lógica</button>
+      <span class="chip-peso ${soma === 100 ? 'ok' : 'alerta'}">Pesos das entregas: ${soma}%${soma === 100 ? '' : ' (precisa somar 100%)'}</span>
+    </div>
+    <p class="dica-cronograma" data-perfis="gp pmo">Clique no nome de uma atividade para mudar duração, vínculos, calendário, recursos ou peso. As datas e o caminho crítico são recalculados ao salvar.</p>`;
+  },
+
+  formAtividade() {
+    const id = app.params.id, lista = cronograma(id), t = app.params.eap ? lista.find(x => x.eap === app.params.eap) : null;
+    const v = t ? lerVinculos(t.pred) : [];
+    const outras = lista.filter(x => !x.resumo && (!t || x.eap !== t.eap));
+    const opcAt = sel => '<option value="">Sem vínculo</option>' + outras.map(x => `<option value="${x.eap}" ${sel === x.eap ? 'selected' : ''}>${x.eap} · ${x.nome}</option>`).join('');
+    const opcTipo = sel => Object.keys(NOMES_VINCULO).map(k => `<option value="${k}" ${sel === k ? 'selected' : ''} title="${NOMES_VINCULO[k]}">${k}</option>`).join('');
+    const linha = n => { const x = v[n - 1] || {}; return `<div class="campo largo"><label for="at-p${n}">Predecessora ${n}</label><div class="vinculo"><select id="at-p${n}" name="p${n}">${opcAt(x.eap)}</select><select name="t${n}" aria-label="Tipo de vínculo ${n}">${opcTipo(x.tipo || 'FS')}</select><input name="l${n}" type="number" value="${x.lag || 0}" aria-label="Defasagem em dias do vínculo ${n}"><span>dias</span></div></div>`; };
+    const pacotes = lista.filter(x => x.resumo);
+    return `<input type="hidden" name="id" value="${id}"><input type="hidden" name="eap" value="${t ? t.eap : ''}">
+      <div class="campo largo"><label for="at-nome">Nome da atividade</label><input id="at-nome" name="nome" required value="${t ? t.nome : ''}" placeholder="Ex.: Ensaio de óleo do transformador"></div>
+      ${t ? `<div class="campo"><label>EAP</label><div class="texto-2 num" style="padding-top:8px">${t.eap}</div></div>` : `<div class="campo"><label for="at-pacote">Inserir no pacote</label><select id="at-pacote" name="pacote">${pacotes.map(x => `<option value="${x.eap}">${x.eap} · ${x.nome}</option>`).join('')}<option value="novo">Criar um pacote novo com este nome</option></select></div>`}
+      <div class="campo"><label for="at-tipo">Tipo</label><select id="at-tipo" name="tipo"><option value="atividade" ${t && !t.marco ? 'selected' : ''}>Atividade</option><option value="marco" ${t && t.marco ? 'selected' : ''}>Entrega (marco com peso)</option></select></div>
+      <div class="campo"><label for="at-dur">Duração (dias)</label><input id="at-dur" name="dur" type="number" min="0" value="${t ? t.dur : 10}"></div>
+      <div class="campo"><label for="at-peso">Peso da entrega (%)</label><input id="at-peso" name="peso" type="number" min="0" max="100" value="${t && t.peso ? t.peso : 0}"><span class="ajuda">Só para entregas. Alimenta o % concluído e o IP.</span></div>
+      ${linha(1)}${linha(2)}
+      <p class="ajuda">FS término-início · SS início-início · FF término-término · SF início-término. A defasagem pode ser negativa.</p>
+      <div class="campo"><label for="at-cal">Calendário</label><select id="at-cal" name="cal">${CALENDARIOS.map(c => `<option ${t && t.cal === c ? 'selected' : ''}>${c}</option>`).join('')}</select></div>
+      <div class="campo"><label for="at-rec">Recursos</label><input id="at-rec" name="rec" value="${t ? t.rec : ''}" placeholder="Ex.: Eng. elétrica (2); Montadora"></div>
+      ${t ? `<div class="campo largo"><button class="botao perigo pequeno" type="button" data-acao="excluirAtividade" data-id="${id}" data-eap="${t.eap}" data-fechar data-toast="Atividade excluída e cronograma recalculado" style="align-self:flex-start">Excluir atividade</button></div>` : ''}`;
+  },
+
+  redeLogica() {
+    const id = app.params.id, p = projeto(id), ini = inicioDe(p), tarefas = cronograma(id).filter(t => !t.resumo), por = {};
+    tarefas.forEach(t => { por[t.eap] = t; });
+    const prof = {};
+    const nivel = t => { if (prof[t.eap] !== undefined) return prof[t.eap]; prof[t.eap] = 0; const v = lerVinculos(t.pred).filter(x => por[x.eap] && x.eap !== t.eap); prof[t.eap] = v.length ? 1 + Math.max(...v.map(x => nivel(por[x.eap]))) : 0; return prof[t.eap]; };
+    tarefas.forEach(nivel);
+    const cols = {}; tarefas.forEach(t => { (cols[prof[t.eap]] = cols[prof[t.eap]] || []).push(t); });
+    const W = 178, H = 62, gx = 54, gy = 14, pos = {};
+    Object.keys(cols).forEach(c => cols[c].forEach((t, i) => { pos[t.eap] = { x: 12 + c * (W + gx), y: 12 + i * (H + gy) }; }));
+    const largura = 24 + (Object.keys(cols).length) * (W + gx) - gx, altura = 24 + Math.max(...Object.values(cols).map(c => c.length)) * (H + gy) - gy;
+    const corta = (s, n) => s.length > n ? s.slice(0, n - 1) + '…' : s;
+    const arestas = tarefas.map(t => lerVinculos(t.pred).filter(x => pos[x.eap]).map(x => { const a = pos[x.eap], b = pos[t.eap]; const x0 = a.x + W, y0 = a.y + H / 2, x1 = b.x - 4, y1 = b.y + H / 2, m = (x0 + x1) / 2; return `<path class="r-aresta ${por[x.eap].critica && t.critica ? 'critica' : ''}" d="M${x0} ${y0} C${m} ${y0} ${m} ${y1} ${x1} ${y1}" marker-end="url(#seta-rede)"/><text class="r-tipo" x="${m}" y="${(y0 + y1) / 2 - 4}" text-anchor="middle">${x.tipo}${x.lag ? (x.lag > 0 ? '+' : '') + x.lag + 'd' : ''}</text>`; }).join('')).join('');
+    const nos = tarefas.map(t => { const q = pos[t.eap]; return `<g class="r-no ${t.critica ? 'critica' : ''} ${t.marco ? 'marco' : ''}"><rect x="${q.x}" y="${q.y}" width="${W}" height="${H}" rx="8"/><text x="${q.x + 10}" y="${q.y + 19}" class="r-nome">${t.eap} · ${corta(t.nome, 22)}</text><text x="${q.x + 10}" y="${q.y + 37}" class="r-dado">${t.marco ? 'Entrega · peso ' + (t.peso || 0) + '%' : t.dur + ' dias · ' + t.cal}</text><text x="${q.x + 10}" y="${q.y + 53}" class="r-dado">${app.dataCurta(somaDias(ini, t.ini))} a ${app.dataCurta(somaDias(ini, t.ini + t.dur))}</text></g>`; }).join('');
+    return `<p class="texto-2" style="margin-bottom:12px">Sequência das atividades pelos vínculos. Caminho crítico em vermelho. Role para os lados para ver a rede inteira.</p>
+      <div class="rede-envoltorio"><svg class="rede" viewBox="0 0 ${largura} ${altura}" width="${largura}" height="${altura}" role="img" aria-label="Rede lógica do cronograma"><defs><marker id="seta-rede" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" class="r-seta"/></marker></defs>${arestas}${nos}</svg></div>`;
+  },
+
+  linhasBase() {
+    const p = projeto(app.params.id), ini = inicioDe(p);
+    if (!DADOS.lbs[p.id]) {
+      DADOS.lbs[p.id] = [{ n: 0, data: ini, por: p.gp, motivo: 'Linha de base inicial aprovada na abertura', fim: somaDias(ini, DURACAO), custo: p.orc, fonteLB: 'Abertura do projeto' }];
+      if (p.id === 'PJE2026-04') DADOS.lbs[p.id].push({ n: 1, data: app.diasAtras(44), por: 'Camila Duarte', motivo: 'Rebaseline após a SM-02 (reforço das bases)', fim: somaDias(ini, DURACAO + 6), custo: p.orc + 185000, fonteLB: 'SM-02 aprovada' });
+    }
+    const lbs = DADOS.lbs[p.id], real = somaDias(ini, DURACAO + p.atraso);
+    return `<p class="texto-2" style="margin-bottom:12px">${lbs.length} de 10 linhas de base usadas. A comparação com o realizado usa sempre a linha de base vigente, a última da lista. O gerente do projeto pede uma nova linha de base pela solicitação de mudança; quando o PMO aprova, ela é salva automaticamente.</p>
+      <div class="tabela-envoltorio"><table class="tabela"><thead><tr><th>Linha de base</th><th>Salva em</th><th>Por</th><th>Origem</th><th>Motivo</th><th>Término</th><th class="num">Custo</th><th>Término projetado hoje</th></tr></thead><tbody>
+      ${lbs.map(l => `<tr><td class="forte">LB${l.n}</td><td>${app.data(l.data)}</td><td>${l.por}</td><td>${l.fonteLB || 'Salva pelo PMO'}</td><td>${l.motivo}</td><td>${app.data(l.fim)}</td><td class="num">${app.moeda(l.custo)}</td><td>${app.data(real)}</td></tr>`).join('')}
+      </tbody></table></div>`;
+  },
+
+  proximaLB() {
+    const p = projeto(app.params.id);
+    RENDER.linhasBase();
+    const n = DADOS.lbs[p.id].length;
+    return `<label>Linha de base</label><div class="texto-2">Será salva como <strong>LB${n}</strong>. Restam ${10 - n} das 10 disponíveis neste projeto. Salvar direto é uma função do PMO; o gerente do projeto pede a nova linha de base na solicitação de mudança.</div>`;
+  },
+
+  mudancasProjeto() {
+    const p = projeto(app.params.id);
+    const lista = DADOS.mudancas.filter(r => r.proj === p.id);
+    if (!lista.length) return app.vazio('Nenhuma solicitação de mudança', 'O gerente do projeto abre a solicitação e o PMO aprova.');
+    return `<table class="tabela"><thead><tr><th>Solicitação</th><th class="num">Impacto no prazo</th><th class="num">Impacto no custo</th><th>Nova linha de base</th><th>Aberta por</th><th>Decisão</th><th>Status</th><th></th></tr></thead><tbody>
+      ${lista.map(r => `<tr><td><span class="forte">${r.desc}</span><span class="sub">${r.id} · ${r.just}</span></td><td class="num">${r.impPrazo} dias</td><td class="num">${app.moeda(r.impCusto)}</td><td>${r.rebaseline ? 'Sim' : 'Não'}</td><td>${r.por}<span class="sub">${app.data(r.data)}</span></td><td>${r.decisor || ''}</td><td>${app.status(r.status)}</td>
+        <td>${r.status === 'Em aprovação' ? `<span class="acoes" data-perfis="pmo"><button class="botao pequeno" type="button" data-acao="decidirMudanca" data-sm="${r.id}" data-decisao="Reprovada" data-toast="Solicitação reprovada">Reprovar</button><button class="botao primario pequeno" type="button" data-acao="decidirMudanca" data-sm="${r.id}" data-decisao="Aprovada" data-toast="Solicitação aprovada">Aprovar</button></span>` : ''}</td></tr>`).join('')}
+    </tbody></table>`;
+  },
+
+  tabelaPortfolio() {
+    const l = filtrarPortfolio();
+    if (!l.length) return `<tr><td colspan="6">${app.vazio('Nenhum projeto com esses filtros', 'Limpe um dos filtros.')}</td></tr>`;
+    return l.map(p => `<tr data-ir="projeto" data-id="${p.id}"><td><span class="forte">${p.nome}</span><span class="sub">${p.id} · ${p.tipo}</span></td><td>${p.unidade}<span class="sub">${p.cliente}</span></td><td>${p.programa}</td><td class="num">${milhoes(p.orc)}</td><td class="num">${farolIP(indicadores(p).ip)}</td><td>${app.status(p.status)}</td></tr>`).join('');
+  },
+
+  filtrosPainel() {
+    const base = DADOS.projetos.filter(p => p.decorrido > 0 && (app.perfil.id !== 'gp' || p.gp === app.perfil.pessoa));
+    const opc = (chave, todos) => `<option value="">${todos}</option>` + [...new Set(base.map(p => p[chave]))].sort().map(v => `<option ${app.filtro(FILTRO_DE[chave]) === v ? 'selected' : ''}>${v}</option>`).join('');
+    const extras = { programa: 'Todos os programas', tipo: 'Todas as tipologias', status: 'Todos os status' };
+    const projs = base.filter(p => (!app.filtro('pbUnidade') || p.unidade === app.filtro('pbUnidade')) && (!app.filtro('pbCliente') || p.cliente === app.filtro('pbCliente')));
+    return `<select data-filtro="pbUnidade" aria-label="Unidade">${opc('unidade', 'Todas as unidades')}</select>
+      <select data-filtro="pbCliente" aria-label="Cliente">${opc('cliente', 'Todos os clientes')}</select>
+      ${DADOS.painelFiltros.map(k => `<select data-filtro="${FILTRO_DE[k]}" aria-label="${extras[k]}">${opc(k, extras[k])}</select>`).join('')}
+      <select data-filtro="pbProjeto" aria-label="Projeto"><option value="">Todos os projetos</option>${projs.map(p => `<option value="${p.id}" ${app.filtro('pbProjeto') === p.id ? 'selected' : ''}>${p.id} · ${p.nome}</option>`).join('')}</select>`;
+  },
+
+  painelBordo() {
+    const l = projetosPainel();
+    if (!l.length) return app.vazio('Nenhum projeto com esses filtros', 'Limpe um dos filtros.');
+    return painelBordoHTML(l);
+  },
+
+  formPersonalizar() {
+    const ind = [['ip', 'IP do projeto'], ['aderencia', 'Aderência à metodologia'], ['entrega', 'Avanço da entrega (curva S física)'], ['financeiro', 'Avanço financeiro (curva S financeira)'], ['desvios', 'Desvios de entrega, prazo e custo'], ['datas', 'Datas da linha de base e projetadas'], ['tabela', 'Saúde de cada projeto']];
+    const filtros = [['programa', 'Programa'], ['tipo', 'Tipologia'], ['status', 'Status']];
+    return `<div class="campo largo"><label>Indicadores do painel</label><div class="opcoes opcoes-coluna">${ind.map(([k, n]) => `<label><input type="checkbox" name="i_${k}" value="sim" ${DADOS.painelOcultos.includes(k) ? '' : 'checked'}> ${n}</label>`).join('')}</div></div>
+      <div class="campo largo"><label>Filtros além de unidade, cliente e projeto</label><div class="opcoes">${filtros.map(([k, n]) => `<label><input type="checkbox" name="f_${k}" value="sim" ${DADOS.painelFiltros.includes(k) ? 'checked' : ''}> ${n}</label>`).join('')}</div>
+      <span class="ajuda">Campos personalizados do tipo lista, criados em Administração, também podem virar filtro do painel.</span></div>`;
   }
+
 };
 
 const ESCOPOS = {
@@ -2050,21 +2257,15 @@ const EQUIPES = [
 ];
 
 function filtrarPortfolio() {
-  const st = app.filtro('pfStatus'), un = app.filtro('pfUnidade'), pr = app.filtro('pfPrograma'), tp = app.filtro('pfTipo'), pe = app.filtro('pfPeriodo'), orc = app.filtro('pfOrcamento');
+  const cl = app.filtro('pfCliente'), st = app.filtro('pfStatus'), un = app.filtro('pfUnidade'), pr = app.filtro('pfPrograma'), tp = app.filtro('pfTipo'), pe = app.filtro('pfPeriodo'), orc = app.filtro('pfOrcamento');
   return DADOS.projetos
-    .filter(p => !st || p.status === st).filter(p => !un || p.unidade === un).filter(p => !pr || p.programa === pr).filter(p => !tp || p.tipo === tp)
+    .filter(p => !cl || p.cliente === cl).filter(p => !st || p.status === st).filter(p => !un || p.unidade === un).filter(p => !pr || p.programa === pr).filter(p => !tp || p.tipo === tp)
     .filter(p => !pe || somaDias(inicioDe(p), DURACAO + p.atraso).startsWith(pe))
     .filter(p => !orc || (orc === '1' ? p.orc <= 5e6 : orc === '2' ? p.orc > 5e6 && p.orc <= 30e6 : p.orc > 30e6));
 }
 
 /* ---------- ACOES ---------- */
 const ACOES = {
-  criarProjeto(c) {
-    const ano = anoAtual();
-    const n = DADOS.projetos.filter(p => p.id.startsWith('PJE' + ano)).length + 20;
-    const dias = Math.round((new Date(app.hoje()) - new Date(c.inicio)) / 864e5);
-    DADOS.projetos.unshift({ id: `PJE${ano}-${n}`, nome: c.nome, tipo: c.template.includes('Linha') ? 'Linha de transmissão' : c.template.includes('solar') ? 'Energia solar' : c.template.includes('produto') ? 'Novo produto' : 'Subestação', unidade: c.unidade, programa: 'Expansão da rede', gp: app.perfil.id === 'gp' ? app.perfil.pessoa : 'Rafael Monteiro', decorrido: Math.max(0, dias), ini: c.inicio, atraso: 0, orc: Number(c.orcamento) || 0, desvCusto: 0, status: 'Em planejamento', aderencia: 100 });
-  },
   registrarAvanco(c) {
     const [id, eap] = String(c.tarefa).split('|');
     const t = cronograma(id).find(x => x.eap === eap);
@@ -2072,15 +2273,8 @@ const ACOES = {
     t.pct = Math.max(0, Math.min(100, Number(c.pct)));
     if (t.pct === 100) { t.fimReal = c.fim || app.hoje(); }
   },
-  salvarLB(c) {
-    const p = projeto(app.params.id), ini = inicioDe(p);
-    RENDER.linhasBase();
-    const l = DADOS.lbs[p.id];
-    if (l.length >= 10) { app.toast('As 10 linhas de base deste projeto já foram usadas'); return; }
-    l.push({ n: l.length, data: app.hoje(), por: app.perfil.pessoa, motivo: c.motivo, fim: somaDias(ini, DURACAO + p.atraso), custo: p.orc * (1 + p.desvCusto) });
-  },
   copiarPacote(c) {
-    const destino = projeto(app.params.id), origem = projeto(c.origem);
+    const destino = projeto(app.params.id), origem = projeto(c.inicioCron);
     const lista = cronograma(destino.id);
     const prox = String(Math.max(...lista.filter(t => !t.eap.includes('.')).map(t => Number(t.eap))) + 1);
     const resumo = MODELO.find(t => t.eap === c.pacote);
@@ -2102,14 +2296,6 @@ const ACOES = {
     const p = projeto(app.params.id);
     DADOS.problemas.unshift({ id: app.proximoId('PB-', DADOS.problemas), proj: p.id, desc: c.desc, acao: c.acao, resp: c.responsavel, prazo: c.prazo || app.diasAFrente(15), status: 'Em tratamento' });
   },
-  abrirMudanca(c) {
-    const p = projeto(app.params.id);
-    DADOS.mudancas.unshift({ id: app.proximoId('SM-', DADOS.mudancas), proj: p.id, desc: c.desc, impPrazo: Number(c.impPrazo) || 0, impCusto: Number(c.impCusto) || 0, just: c.just, por: app.perfil.pessoa, data: app.hoje(), status: 'Em aprovação', decisor: '' });
-  },
-  decidirMudanca(p) {
-    const r = DADOS.mudancas.find(x => x.id === p.sm);
-    if (r) { r.status = p.decisao; r.decisor = app.perfil.pessoa; }
-  },
   registrarLicao(c) {
     const p = projeto(app.params.id);
     DADOS.licoes.unshift({ id: app.proximoId('LA-', DADOS.licoes), proj: p.id, desc: c.desc, acao: c.acao, aspecto: c.aspecto, impacto: c.impacto, data: app.hoje() });
@@ -2117,8 +2303,283 @@ const ACOES = {
   importar(p) { const m = DADOS.migracao.find(x => x.id === p.ps); if (m) m.status = 'Em validação'; },
   validarMigracao(p) { const m = DADOS.migracao.find(x => x.id === p.ps); if (m) m.status = 'Migrado'; },
   criarCampo(c) { DADOS.campos.push({ nome: c.nome, tipo: c.tipo, onde: c.onde }); },
-  aprovarApontamento(p) { const a = DADOS.apontamentos.find(x => x.id === p.ap); if (a) a.status = 'Aprovado'; }
+  aprovarApontamento(p) { const a = DADOS.apontamentos.find(x => x.id === p.ap); if (a) a.status = 'Aprovado'; },
+  criarProjeto(c, f) {
+    const ano = anoAtual();
+    const n = DADOS.projetos.filter(p => p.id.startsWith('PJE' + ano)).length + 20;
+    const id = `PJE${ano}-${n}`;
+    const dias = Math.round((new Date(app.hoje()) - new Date(c.inicio)) / 864e5);
+    const tipo = c.template.includes('Linha') ? 'Linha de transmissão' : c.template.includes('solar') ? 'Energia solar' : c.template.includes('produto') ? 'Novo produto' : 'Subestação';
+    const arquivo = f && f.querySelector('.upload.enviado') ? f.querySelector('.upload').dataset.arquivo : 'cronograma.mpp';
+    const notaCron = c.inicioCron === 'importar' ? `Cronograma importado do MS Project (${arquivo}) em ${app.data(app.hoje())}.` : c.inicioCron === 'branco' ? '' : `Cronograma criado a partir do modelo "${c.template}".`;
+    DADOS.projetos.unshift({ id, nome: c.nome, tipo, unidade: c.unidade, cliente: c.cliente || 'Grupo Energisa', programa: 'Expansão da rede', gp: app.perfil.id === 'gp' ? app.perfil.pessoa : 'Rafael Monteiro', decorrido: Math.max(0, dias), ini: c.inicio, atraso: 0, orc: Number(c.orcamento) || 0, desvCusto: 0, status: 'Em planejamento', aderencia: 100, notaCron });
+    if (c.inicioCron === 'branco') DADOS.cron[id] = [{ eap: '1', nome: 'Início do projeto', marco: true, ini: 0, dur: 0, pred: '', rec: '', cal: 'Padrão 5x2', peso: 0, critica: true, pct: 0, atraso: 0, fimReal: '' }];
+    const msg = c.inicioCron === 'importar' ? 'Projeto criado com o cronograma importado do MS Project' : c.inicioCron === 'branco' ? 'Projeto criado com o cronograma em branco' : 'Projeto criado a partir do modelo do tipo escolhido';
+    setTimeout(() => app.toast(msg, 'ok'), 40);
+    app.ir('projeto', { id });
+  },
+  salvarAtividade(c) {
+    const lista = cronograma(c.id);
+    const vinc = [1, 2].map(n => c['p' + n] ? { eap: c['p' + n], tipo: c['t' + n] || 'FS', lag: Number(c['l' + n]) || 0 } : null).filter(Boolean);
+    const marco = c.tipo === 'marco', dur = marco ? 0 : Math.max(0, Number(c.dur) || 0);
+    const t = c.eap ? lista.find(x => x.eap === c.eap) : null;
+    if (t) {
+      Object.assign(t, { nome: c.nome, marco, dur, peso: marco ? Number(c.peso) || 0 : 0, cal: c.cal, rec: c.rec, pred: textoVinculos(vinc.concat(lerVinculos(t.pred).slice(2))) });
+    } else if (c.pacote === 'novo') {
+      const n = String(Math.max(...lista.filter(x => !x.eap.includes('.')).map(x => Number(x.eap))) + 1);
+      lista.push({ eap: n, nome: c.nome, resumo: true });
+      lista.push({ eap: n + '.1', nome: 'Primeira atividade de ' + c.nome.toLowerCase(), marco: false, dur: dur || 10, ini: 0, peso: 0, cal: c.cal, rec: c.rec, pred: textoVinculos(vinc), pct: 0, atraso: 0, fimReal: '' });
+    } else {
+      const pac = c.pacote, nivel = pac.split('.').length + 1;
+      const filhos = lista.filter(x => x.eap.startsWith(pac + '.') && x.eap.split('.').length === nivel);
+      const num = filhos.length ? Math.max(...filhos.map(x => Number(x.eap.split('.').pop()))) + 1 : 1;
+      const iniPadrao = filhos.length ? Math.min(...filhos.map(x => x.ini)) : 0;
+      let pos = -1; lista.forEach((x, i) => { if (x.eap === pac || x.eap.startsWith(pac + '.')) pos = i; });
+      lista.splice(pos + 1, 0, { eap: pac + '.' + num, nome: c.nome, marco, dur, ini: iniPadrao, peso: marco ? Number(c.peso) || 0 : 0, cal: c.cal, rec: c.rec, pred: textoVinculos(vinc), pct: 0, atraso: 0, fimReal: '' });
+    }
+    recalcular(c.id);
+  },
+  excluirAtividade(p) {
+    const lista = cronograma(p.id), alvo = lista.find(x => x.eap === p.eap);
+    if (!alvo) return;
+    const fora = lista.filter(x => x.eap === p.eap || (alvo.resumo && x.eap.startsWith(p.eap + '.'))).map(x => x.eap);
+    DADOS.cron[p.id] = lista.filter(x => !fora.includes(x.eap));
+    DADOS.cron[p.id].forEach(x => { if (!x.resumo) x.pred = textoVinculos(lerVinculos(x.pred).filter(v => !fora.includes(v.eap))); });
+    recalcular(p.id);
+  },
+  importarCronograma(c, f) {
+    const up = f.querySelector('.upload');
+    if (!up.classList.contains('enviado')) { setTimeout(() => app.toast('Escolha o arquivo do MS Project antes de importar', 'erro'), 40); return; }
+    const id = app.params.id, p = projeto(id);
+    if (c.modo === 'substituir') {
+      delete DADOS.cron[id];
+      cronograma(id);
+      p.notaCron = `Cronograma substituído pelo arquivo do MS Project (${up.dataset.arquivo}) em ${app.data(app.hoje())}.`;
+      setTimeout(() => app.toast(`Cronograma substituído: ${folhas(id).length} atividades com vínculos, calendários e recursos`, 'ok'), 40);
+      return;
+    }
+    const lista = cronograma(id);
+    const n = String(Math.max(...lista.filter(x => !x.eap.includes('.')).map(x => Number(x.eap))) + 1);
+    const cal = c.calendarios ? 'Obra 6x1' : 'Padrão 5x2', rec = r => c.recursos ? r : '';
+    lista.push({ eap: n, nome: 'Banco de capacitores · importado do MS Project', resumo: true, copiadoDe: up.dataset.arquivo });
+    [['Mobilização da montadora', 10, '2.3FS', 'Montadora'], ['Instalação do banco de capacitores', 25, n + '.1FS', 'Montadora (2); Eng. elétrica'], ['Ensaios do banco de capacitores', 8, n + '.2FS', 'Comissionamento']].forEach(([nome, dur, pred, r], i) => {
+      lista.push({ eap: `${n}.${i + 1}`, nome, dur, ini: 0, pred: c.vinculos ? pred : '', rec: rec(r), cal, peso: 0, pct: 0, atraso: 0, fimReal: '' });
+    });
+    lista.push({ eap: `${n}.4`, nome: 'Banco de capacitores energizado', marco: true, dur: 0, ini: 0, pred: c.vinculos ? n + '.3FS' : '', rec: '', cal, peso: 0, pct: 0, atraso: 0, fimReal: '' });
+    recalcular(id);
+    setTimeout(() => app.toast('Pacote importado do MS Project: 4 atividades com vínculos, calendário e recursos', 'ok'), 40);
+  },
+  exportarCronograma(c) {
+    const p = projeto(app.params.id), ext = c.formato || 'mpp';
+    const nome = p.nome.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '-').replace(/^-|-$/g, '');
+    const itens = [c.lb && 'linha de base vigente', c.recursos && 'recursos', c.calendarios && 'calendários', c.campos && 'campos personalizados'].filter(Boolean);
+    setTimeout(() => app.toast(`Arquivo ${nome}.${ext} gerado com ${folhas(p.id).length} atividades, vínculos${itens.length ? ', ' + itens.join(', ') : ''}`, 'ok'), 40);
+  },
+  salvarLB(c) {
+    const p = projeto(app.params.id), ini = inicioDe(p);
+    RENDER.linhasBase();
+    const l = DADOS.lbs[p.id];
+    if (l.length >= 10) { setTimeout(() => app.toast('As 10 linhas de base deste projeto já foram usadas', 'erro'), 40); return; }
+    l.push({ n: l.length, data: app.hoje(), por: app.perfil.pessoa, motivo: c.motivo, fim: somaDias(ini, DURACAO + p.atraso), custo: p.orc * (1 + p.desvCusto), fonteLB: 'Salva pelo PMO' });
+    setTimeout(() => app.toast(`LB${l.length - 1} salva`, 'ok'), 40);
+  },
+  abrirMudanca(c) {
+    const p = projeto(app.params.id);
+    DADOS.mudancas.unshift({ id: app.proximoId('SM-', DADOS.mudancas), proj: p.id, desc: c.desc, impPrazo: Number(c.impPrazo) || 0, impCusto: Number(c.impCusto) || 0, just: c.just, por: app.perfil.pessoa, data: app.hoje(), status: 'Em aprovação', decisor: '', rebaseline: c.rebaseline === 'sim' });
+  },
+  decidirMudanca(prm) {
+    const r = DADOS.mudancas.find(x => x.id === prm.sm);
+    if (!r) return;
+    r.status = prm.decisao; r.decisor = app.perfil.pessoa;
+    if (r.status === 'Aprovada' && r.rebaseline) {
+      const p = projeto(r.proj), ini = inicioDe(p);
+      RENDER.linhasBase();
+      const l = DADOS.lbs[p.id];
+      if (l && l.length < 10) {
+        l.push({ n: l.length, data: app.hoje(), por: app.perfil.pessoa, motivo: `Rebaseline aprovado na ${r.id}: ${r.desc}`, fim: somaDias(ini, DURACAO + p.atraso + r.impPrazo), custo: p.orc * (1 + p.desvCusto) + r.impCusto, fonteLB: `${r.id} aprovada` });
+        setTimeout(() => app.toast(`Solicitação aprovada. LB${l.length - 1} salva automaticamente pela ${r.id}`, 'ok'), 60);
+      }
+    }
+  },
+  personalizarPainel(c) {
+    DADOS.painelOcultos = ['ip', 'aderencia', 'entrega', 'financeiro', 'desvios', 'datas', 'tabela'].filter(k => !c['i_' + k]);
+    DADOS.painelFiltros = ['programa', 'tipo', 'status'].filter(k => c['f_' + k]);
+  }
+
 };
+
+/* =====================================================================
+   AJUSTES DA AT APROFUNDAMENTO (30/11): editor de cronograma, importação
+   e exportação do MS Project, rede lógica, linha de base pela mudança,
+   cliente nos projetos e Painel de Bordo com filtros (RN005, RN006,
+   RN012, RN014, RN016, RN019, RN001)
+   ===================================================================== */
+const CALENDARIOS = ['Padrão 5x2', 'Obra 6x1', 'Comissionamento 24h'];
+const NOMES_VINCULO = { FS: 'término-início', SS: 'início-início', FF: 'término-término', SF: 'início-término' };
+const CLIENTES = ['Grupo Energisa', 'Transmissora Pantanal', 'Transmissora Rio Claro', 'Solar Cerrado Energia', 'Agroindustrial Vale Verde', 'Mineração Serra Alta', 'Usina Santa Helena', 'Polo Industrial Norte', 'Cooperativa Elétrica Sul'];
+const CLIENTE_DE = { 'PJE2025-31': 'Transmissora Pantanal', 'PJE2025-27': 'Transmissora Rio Claro', 'PJE2026-12': 'Solar Cerrado Energia', 'PJE2026-18': 'Polo Industrial Norte', 'PJE2026-15': 'Agroindustrial Vale Verde' };
+DADOS.projetos.forEach(p => { p.cliente = CLIENTE_DE[p.id] || 'Grupo Energisa'; });
+DADOS.mudancas.forEach(m => { m.rebaseline = m.id === 'SM-03' || m.id === 'SM-02'; });
+DADOS.painelOcultos = [];
+DADOS.painelFiltros = [];
+
+/* ---------- motor do cronograma: vínculos, datas e caminho crítico ---------- */
+function lerVinculos(pred) {
+  return String(pred || '').split(';').map(s => s.trim()).filter(Boolean).map(s => {
+    const m = s.match(/^([\d.]+)\s*(FS|SS|FF|SF)?\s*([+-]\s*\d+)?\s*d?$/i);
+    return m ? { eap: m[1], tipo: (m[2] || 'FS').toUpperCase(), lag: Number(String(m[3] || '0').replace(/\s/g, '')) } : null;
+  }).filter(Boolean);
+}
+function textoVinculos(v) { return v.map(x => x.eap + x.tipo + (x.lag ? (x.lag > 0 ? '+' : '') + x.lag + 'd' : '')).join('; '); }
+function recalcular(id) {
+  const tarefas = cronograma(id).filter(t => !t.resumo), por = {};
+  tarefas.forEach(t => { por[t.eap] = t; });
+  for (let i = 0; i < 80; i++) {
+    let mudou = false;
+    tarefas.forEach(t => {
+      const v = lerVinculos(t.pred).filter(x => por[x.eap] && x.eap !== t.eap);
+      if (!v.length) return;
+      const ini = Math.max(0, ...v.map(x => {
+        const p = por[x.eap];
+        if (x.tipo === 'SS') return p.ini + x.lag;
+        if (x.tipo === 'FF') return p.ini + p.dur + x.lag - t.dur;
+        if (x.tipo === 'SF') return p.ini + x.lag - t.dur;
+        return p.ini + p.dur + x.lag;
+      }));
+      if (ini !== t.ini) { t.ini = ini; mudou = true; }
+    });
+    if (!mudou) break;
+  }
+  const fim = Math.max(...tarefas.map(t => t.ini + t.dur));
+  tarefas.forEach(t => { t._lf = fim; });
+  for (let i = 0; i < 80; i++) {
+    let mudou = false;
+    tarefas.forEach(s => lerVinculos(s.pred).forEach(x => {
+      const p = por[x.eap];
+      if (!p || p === s) return;
+      const ls = s._lf - s.dur;
+      const lim = x.tipo === 'SS' ? ls - x.lag + p.dur : x.tipo === 'FF' ? s._lf - x.lag : x.tipo === 'SF' ? s._lf - x.lag + p.dur : ls - x.lag;
+      if (lim < p._lf) { p._lf = lim; mudou = true; }
+    }));
+    if (!mudou) break;
+  }
+  tarefas.forEach(t => { t.critica = (t._lf - t.dur) - t.ini <= 0; delete t._lf; });
+}
+function somaPesos(id) { return folhas(id).filter(t => t.marco).reduce((s, t) => s + (Number(t.peso) || 0), 0); }
+
+/* ---------- Painel de Bordo: séries, gráficos e agregação ---------- */
+function mediaDe(lista, fn) {
+  const v = lista.map(fn).filter(x => x !== null && x !== undefined && !isNaN(x));
+  return v.length ? v.reduce((s, x) => s + x, 0) / v.length : null;
+}
+function serieMes(p, fn) { return MESES.map((_, m) => { const d = diaDoMes(p, m); return d < 0 ? null : fn(d, m); }); }
+function aderenciaMes(p, m) {
+  if (diaDoMes(p, m) < 0) return null;
+  if (m === mesAtual()) return p.aderencia;
+  return p.aderencia < 100 && (m + Number(p.id.slice(-2))) % 3 === 0 ? p.aderencia : 100;
+}
+function seriesProjeto(p) {
+  const mes = mesAtual();
+  const ip = serieMes(p, d => d <= p.decorrido ? indicadores(p, d).ip : null);
+  const ader = MESES.map((_, m) => m <= mes ? aderenciaMes(p, m) : null);
+  const entPrev = serieMes(p, d => entregasLB(d));
+  const entReal = serieMes(p, (d, m) => m <= mes ? indicadores(p, d).real : null);
+  const entProj = serieMes(p, (d, m) => m >= mes ? (m === mes ? indicadores(p, d).real : entregasLB(d - p.atraso)) : null);
+  const finPrev = serieMes(p, d => custoLBAte(d));
+  const finReal = serieMes(p, (d, m) => m <= mes ? indicadores(p, d).finReal : null);
+  const finProj = serieMes(p, (d, m) => m >= mes ? (m === mes ? indicadores(p, d).finReal : custoLBAte(d - p.atraso) * (1 + p.desvCusto)) : null);
+  return { ip, ader, entPrev, entReal, entProj, finPrev, finReal, finProj };
+}
+function seriesLista(lista) {
+  const s = lista.map(seriesProjeto), r = {};
+  ['ip', 'ader', 'entPrev', 'entReal', 'entProj', 'finPrev', 'finReal', 'finProj'].forEach(k => {
+    r[k] = MESES.map((_, m) => mediaDe(s, x => x[k][m]));
+  });
+  return r;
+}
+function graficoBarras(valores, opcoes = {}) {
+  const cols = valores.map((v, i) => ({ v, rot: MESES[i] })).filter((c, i) => i <= mesAtual());
+  if (opcoes.media) { const md = mediaDe(cols, c => c.v); cols.push({ v: md, rot: 'méd', media: true }); }
+  return `<div class="ip-grafico">
+    <div class="ip-barras">${cols.map(c => c.v === null ? '<div class="b vazio-b"></div>' : `<div class="b ${c.v >= 100 ? '' : 'ruim'} ${c.media ? 'media' : ''}" style="height:${Math.max(4, Math.min(125, c.v)) / 125 * 100}%" title="${c.rot}: ${pct(c.v, 1)}"></div>`).join('')}<div class="ip-meta"></div></div>
+    <div class="ip-meses">${cols.map(c => `<span>${c.rot}</span>`).join('')}</div>
+  </div>`;
+}
+function graficoLinhas(series, rotulo) {
+  const W = 760, H = 230, e = 36, dd = 10, t = 12, b = 26, w = W - e - dd, h = H - t - b;
+  const x = i => e + (i + 0.5) * w / 12, y = v => t + h - Math.max(0, Math.min(120, v)) / 120 * h;
+  const grade = [0, 20, 40, 60, 80, 100, 120].map(v => `<line class="g-grade" x1="${e}" x2="${W - dd}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}"/><text class="g-eixo" x="${e - 6}" y="${(y(v) + 3.5).toFixed(1)}" text-anchor="end">${v}</text>`).join('');
+  const meses = MESES.map((mm, i) => `<text class="g-eixo" x="${x(i).toFixed(1)}" y="${H - 8}" text-anchor="middle">${mm}</text>`).join('');
+  const hoje = `<line class="g-hoje" x1="${x(mesAtual()).toFixed(1)}" x2="${x(mesAtual()).toFixed(1)}" y1="${t}" y2="${t + h}"/>`;
+  const caminho = vals => { let s = '', on = false; vals.forEach((v, i) => { if (v === null) { on = false; return; } s += (on ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(v).toFixed(1) + ' '; on = true; }); return s; };
+  const linhas = series.map(s => `<path class="g-linha ${s.classe}" d="${caminho(s.valores)}"/>`).join('');
+  const legenda = series.map(s => `<span><i class="${s.classe}"></i>${s.nome}</span>`).join('');
+  return `<svg class="grafico-linhas" viewBox="0 0 ${W} ${H}" role="img" aria-label="${rotulo}">${grade}${meses}${hoje}${linhas}</svg><div class="legenda-linhas">${legenda}</div>`;
+}
+function velocimetro(rotulo, valor, menorMelhor) {
+  const bom = menorMelhor ? -valor : valor;
+  const ang = Math.max(-88, Math.min(88, bom / 15 * 88));
+  const cx = 70, cy = 66, r = 50;
+  const ponto = (a, raio) => [cx + raio * Math.cos((a - 90) * Math.PI / 180), cy + raio * Math.sin((a - 90) * Math.PI / 180)];
+  const arco = (a0, a1, cls) => { const [x0, y0] = ponto(a0, r), [x1, y1] = ponto(a1, r); return `<path class="${cls}" d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}"/>`; };
+  const [nx, ny] = ponto(ang, r - 10);
+  return `<div class="velocimetro"><strong>${rotulo}</strong><span class="num">${pct(valor, 2)}</span>
+    <svg viewBox="0 0 140 76" role="img" aria-label="${rotulo}: ${pct(valor, 2)}">${arco(-90, -14, 'v-ruim')}${arco(-14, 0, 'v-alerta')}${arco(0, 90, 'v-bom')}<line class="v-ponteiro" x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}"/><circle class="v-eixo" cx="${cx}" cy="${cy}" r="5"/></svg></div>`;
+}
+function rosca(v) {
+  const r = 30, c = 2 * Math.PI * r;
+  return `<svg class="rosca" viewBox="0 0 80 80" role="img" aria-label="${Math.round(v)}% concluído"><circle class="rosca-fundo" cx="40" cy="40" r="${r}"/><circle class="rosca-valor" cx="40" cy="40" r="${r}" stroke-dasharray="${(c * Math.min(100, v) / 100).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="45" text-anchor="middle" class="rosca-texto">${Math.round(v)}%</text></svg>`;
+}
+function farol(v) { return `<span class="farol ${v >= 100 ? 'ok' : 'erro'}" title="${v >= 100 ? 'Na meta' : 'Abaixo da meta'}"></span>`; }
+function projetosPainel() {
+  let l = DADOS.projetos.filter(p => p.decorrido > 0);
+  if (app.perfil.id === 'gp') l = l.filter(p => p.gp === app.perfil.pessoa);
+  [['pbUnidade', 'unidade'], ['pbCliente', 'cliente'], ['pbPrograma', 'programa'], ['pbTipo', 'tipo'], ['pbStatus', 'status']].forEach(([f, k]) => { const v = app.filtro(f); if (v) l = l.filter(p => p[k] === v); });
+  const id = app.filtro('pbProjeto');
+  if (id) l = l.filter(p => p.id === id);
+  return l;
+}
+function painelBordoHTML(lista, opcoes = {}) {
+  const um = lista.length === 1 ? lista[0] : null, vis = k => !DADOS.painelOcultos.includes(k);
+  const mes = mesAtual(), s = seriesLista(lista);
+  const ind = k => mediaDe(lista, p => indicadores(p)[k]);
+  const ip = ind('ip'), concl = mediaDe(lista, p => concluido(p.id));
+  const meta = mediaDe(lista, p => entregasLB(p.decorrido) - entregasLB(p.decorrido - 30));
+  const realMes = mediaDe(lista, p => { const i = indicadores(p); return i.real - indicadores(p, p.decorrido - 30).real; });
+  const desvMeta = meta ? (realMes - meta) / meta * 100 : (realMes ? 100 : 0);
+  const desvAc = ind('desvEntrega');
+  const farolEnt = desvAc >= 0 ? 'ok' : desvAc > -5 ? 'alerta' : 'erro';
+  const soma = fn => lista.reduce((t, p) => t + fn(p), 0);
+  const fmt = v => um ? app.moeda(v) : milhoes(v);
+  const lbAte = soma(p => indicadores(p).finLB / 100 * p.orc), contab = soma(p => indicadores(p).finReal / 100 * p.orc);
+  const lbFim = soma(p => p.orc), atualFim = soma(p => p.orc * (1 + p.desvCusto));
+  const cab = um
+    ? `<div><h2>Painel de Bordo · ${MESES_LONGOS[mes]}/${anoAtual()}</h2><p>${um.id} ${um.nome} · G. Projeto: ${um.gp} · Departamento: ${um.unidade}</p></div>`
+    : `<div><h2>Painel de Bordo · ${MESES_LONGOS[mes]}/${anoAtual()}</h2><p>${lista.length} projetos · média dos projetos filtrados</p></div>`;
+  const ipCard = vis('ip') ? `<div class="pb-card"><div class="pb-titulo">IP ${um ? 'do projeto' : 'médio dos projetos'} ${farol(ip)}</div><div class="pb-destaque">IP do mês: <strong class="num">${pct(ip, 2)}</strong></div>${graficoBarras(s.ip)}</div>` : '';
+  const aderCard = vis('aderencia') ? `<div class="pb-card"><div class="pb-titulo">Aderência à metodologia ${farol(mediaDe(lista, p => p.aderencia))}</div><div class="pb-destaque">Aderência do mês: <strong class="num">${pct(mediaDe(lista, p => p.aderencia), 2)}</strong></div>${graficoBarras(s.ader, { media: true })}</div>` : '';
+  const entCard = vis('entrega') ? `<div class="pb-card largo"><div class="pb-titulo">Avanço da entrega <span class="farol ${farolEnt}"></span></div>
+      <div class="pb-numeros"><span>P: <strong class="num">${pct(ind('lb'), 2)}</strong></span><span>R: <strong class="num">${pct(ind('real'), 2)}</strong></span><span>Meta do mês: <strong class="num">${pct(meta, 2)}</strong></span><span>Realizado no mês: <strong class="num">${pct(realMes, 2)}</strong></span><span>Desvio da meta no mês: <strong class="num">${pct(desvMeta, 2)}</strong></span></div>
+      ${graficoLinhas([{ nome: 'Previsto (linha de base)', classe: 'l-prev', valores: s.entPrev }, { nome: 'Realizado', classe: 'l-real', valores: s.entReal }, { nome: 'Projetado (tendência)', classe: 'l-proj', valores: s.entProj }], 'Avanço da entrega')}</div>` : '';
+  const finCard = vis('financeiro') ? `<div class="pb-card largo"><div class="pb-titulo">Avanço financeiro</div>
+      <div class="pb-numeros"><span>P: <strong class="num">${pct(ind('finLB'), 2)}</strong></span><span>R: <strong class="num">${pct(ind('finReal'), 2)}</strong></span></div>
+      ${graficoLinhas([{ nome: 'Previsto (linha de base)', classe: 'l-prev', valores: s.finPrev }, { nome: 'Realizado', classe: 'l-real', valores: s.finReal }, { nome: 'Projetado (tendência)', classe: 'l-proj', valores: s.finProj }], 'Avanço financeiro')}
+      <div class="pb-custos"><dl><dt>Custo até a data de status</dt><dd>Linha de base: <span class="num">${fmt(lbAte)}</span></dd><dd>Contabilizado: <span class="num">${fmt(contab)}</span></dd><dd>Variação: <span class="num">${fmt(lbAte - contab)}</span></dd></dl><dl><dt>Custo ao término</dt><dd>Linha de base: <span class="num">${fmt(lbFim)}</span></dd><dd>Atual: <span class="num">${fmt(atualFim)}</span></dd><dd>Variação: <span class="num">${fmt(lbFim - atualFim)}</span></dd></dl></div></div>` : '';
+  const desvCard = vis('desvios') ? `<div class="pb-card"><div class="pb-titulo">Desvios</div><div class="velocimetros">${velocimetro('Entregas', desvAc, false)}${velocimetro('Prazo', ind('desvPrazo'), true)}${velocimetro('Custo', ind('desvCusto'), true)}</div></div>` : '';
+  const datasCard = vis('datas') && um ? (() => { const ini = inicioDe(um); return `<div class="pb-card"><div class="pb-titulo">Datas</div><div class="rolagem-x"><table class="tabela tabela-datas"><thead><tr><th></th><th>Início</th><th>Fim</th><th>Desvio do prazo ao término</th></tr></thead><tbody><tr><td class="forte">Linha de base</td><td>${app.data(ini)}</td><td>${app.data(somaDias(ini, DURACAO))}</td><td rowspan="2" class="num">${app.numero(um.atraso, 2)} dias</td></tr><tr><td class="forte">Projetado</td><td>${app.data(ini)}</td><td>${app.data(somaDias(ini, DURACAO + um.atraso))}</td></tr></tbody></table></div></div>`; })() : '';
+  const tabela = !um && !opcoes.ra && vis('tabela') ? `<div class="secao"><div class="secao-titulo">Saúde de cada projeto</div><div class="tabela-envoltorio"><table class="tabela tabela-saude"><thead><tr><th>Projeto</th><th>Unidade e cliente</th><th class="num">% concluído</th><th class="num">Desvio de entregas</th><th class="num">Desvio de prazo</th><th class="num">Desvio de custo</th><th class="num">IP do mês</th></tr></thead><tbody>
+      ${lista.map(p => { const i = indicadores(p); return `<tr data-ir="projeto" data-id="${p.id}"><td><span class="forte">${p.nome}</span><span class="sub">${p.id} · ${p.gp}</span></td><td>${p.unidade}<span class="sub">${p.cliente}</span></td><td class="num">${pct(concluido(p.id))}</td><td class="num ${i.desvEntrega < -5 ? 'texto-erro' : ''}">${pct(i.desvEntrega, 2)}</td><td class="num ${i.desvPrazo > 0 ? 'texto-erro' : ''}">${pct(i.desvPrazo, 2)}</td><td class="num ${i.desvCusto > 0 ? 'texto-erro' : ''}">${pct(i.desvCusto, 2)}</td><td class="num">${farolIP(i.ip)}</td></tr>`; }).join('')}
+    </tbody></table></div></div>` : '';
+  return `<div class="pb-topo">${cab}<div class="pb-concluido"><span>% concluído</span>${rosca(concl)}</div></div>
+    <div class="pb-grade">${ipCard}${aderCard}${entCard}${finCard}${desvCard}${datasCard}</div>${tabela}`;
+}
+const CONSIDERACOES = p => p.atraso
+  ? `Atividades em andamento na fase de ${p.decorrido > 190 ? 'montagem eletromecânica' : 'suprimentos e obras civis'}. O desvio de ${p.atraso} dias está concentrado no fornecimento do transformador; o plano de recuperação antecipa a montagem dos painéis. Próximas atividades: concluir a montagem e preparar o comissionamento.`
+  : 'Projeto dentro do previsto. Próximas atividades conforme a linha de base vigente.';
+
+
+const FILTRO_DE = { unidade: 'pbUnidade', cliente: 'pbCliente', programa: 'pbPrograma', tipo: 'pbTipo', status: 'pbStatus' };
+
 
 </script>
 
