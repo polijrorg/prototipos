@@ -636,6 +636,10 @@ dialog.modal::backdrop { background: rgba(3,32,42,.5); backdrop-filter: blur(3px
 .dica-cronograma { font-size: 12.5px; color: var(--texto-3); margin: 0 0 14px; }
 .link-atividade { background: none; border: 0; padding: 0; font: inherit; color: var(--texto); font-weight: 500; text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--borda-forte); text-underline-offset: 3px; transition: color var(--t-rapida), text-decoration-color var(--t-rapida); }
 .link-atividade:hover { color: var(--marca); text-decoration-color: var(--marca); }
+.tabela-cronograma tr.linha-editavel { cursor: pointer; }
+.tabela-cronograma tr.linha-editavel:hover td { background: color-mix(in srgb, var(--marca) 6%, transparent); }
+.tabela-cronograma tr.linha-editavel:hover .link-atividade { color: var(--marca); text-decoration-color: var(--marca); }
+.aviso-leitura { color: var(--texto-2); background: var(--superficie-2, rgba(0,0,0,.03)); border-left: 3px solid var(--marca); padding: 8px 12px; border-radius: 6px; }
 dialog.modal.modal-medio { width: min(680px, calc(100vw - 24px)); }
 .vinculo { display: grid; grid-template-columns: minmax(0, 1fr) 84px 72px auto; gap: 8px; align-items: center; }
 .vinculo span { font-size: 12.5px; color: var(--texto-3); }
@@ -1787,7 +1791,8 @@ const RENDER = {
       const fimLB = somaDias(ini, t.ini + t.dur), fimProj = somaDias(ini, t.ini + t.dur + t.atraso);
       const rotulo = `${t.critica ? '<span class="tag-critica" title="Caminho crítico">C</span>' : ''}${t.nome}`;
       const nome = `<button class="link-atividade" type="button" data-modal="modal-atividade" data-id="${p.id}" data-eap="${t.eap}" data-perfis="gp pmo">${rotulo}</button><span data-perfis="membro executivo admin">${rotulo}</span>`;
-      const cls = t.marco ? ' class="marco-linha"' : '';
+      const edita = ['gp', 'pmo'].includes(app.perfil.id);
+      const cls = ` class="${t.marco ? 'marco-linha' : ''}${edita ? ' linha-editavel' : ''}"` + (edita ? ` data-modal="modal-atividade" data-id="${p.id}" data-eap="${t.eap}" title="Clique para editar a atividade"` : '');
       if (visao === 'prazo') return `<tr${cls}><td>${t.eap}</td><td class="nome-atividade">${nome}</td><td>${app.data(fimLB)}</td><td>${app.data(t.fimReal || fimProj)}</td><td class="num ${t.atraso ? 'texto-erro' : ''}">${t.atraso}</td><td class="num">${t.pct}%</td><td class="gantt-cel">${gantt(t)}</td></tr>`;
       if (visao === 'custo') {
         const lbR = p.orc * (t.custo || 0) / 100, atual = lbR * (1 + p.desvCusto);
@@ -2136,7 +2141,8 @@ const RENDER = {
       <button class="botao fantasma pequeno" type="button" data-modal="modal-rede" data-id="${p.id}">Ver rede lógica</button>
       <span class="chip-peso ${soma === 100 ? 'ok' : 'alerta'}">Pesos das entregas: ${soma}%${soma === 100 ? '' : ' (precisa somar 100%)'}</span>
     </div>
-    <p class="dica-cronograma" data-perfis="gp pmo">Clique no nome de uma atividade para mudar duração, vínculos, calendário, recursos ou peso. As datas e o caminho crítico são recalculados ao salvar.</p>`;
+    <p class="dica-cronograma" data-perfis="gp pmo">Clique em qualquer linha do cronograma para mudar duração, vínculos, calendário, recursos ou peso. As datas e o caminho crítico são recalculados ao salvar.</p>
+    <p class="dica-cronograma aviso-leitura" data-perfis="membro executivo admin">Você está vendo como ${app.perfil.nome}, só para leitura. Para editar o cronograma, troque o perfil em "Ver como" para Gerente de Projeto ou PMO.</p>`;
   },
 
   formAtividade() {
