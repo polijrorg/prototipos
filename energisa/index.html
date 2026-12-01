@@ -1882,11 +1882,11 @@ const RENDER = {
       return `<tr><td class="forte">${nome}</td><td class="num">${app.moeda(lbTot)}</td><td class="num">${app.moeda(plan)}</td><td class="num">${app.moeda(comp)}</td><td class="num">${app.moeda(real)}</td><td class="num ${real > plan ? 'texto-erro' : ''}">${app.moeda(real - plan)}</td></tr>`;
     }).join('');
     return `<div class="numeros" style="margin-bottom:16px">
-        <div><div class="rotulo">Orçamento aprovado</div><div class="valor">${app.moeda(p.orc)}</div></div>
-        <div><div class="rotulo">Planejado até hoje</div><div class="valor">${app.moeda(tPlan)}</div></div>
-        <div><div class="rotulo">Comprometido</div><div class="valor">${app.moeda(tComp)}</div></div>
-        <div><div class="rotulo">Realizado</div><div class="valor">${app.moeda(tReal)}</div></div>
-        <div><div class="rotulo">Custo ao término</div><div class="valor">${app.moeda(p.orc * (1 + p.desvCusto))}</div><div class="nota ${p.desvCusto > 0 ? 'ruim' : 'bom'}">${pct(p.desvCusto * 100, 1)} contra a LB</div></div>
+        <div><div class="rotulo">Orçamento aprovado</div><div class="valor">${milhoes(p.orc)}</div></div>
+        <div><div class="rotulo">Planejado até hoje</div><div class="valor">${milhoes(tPlan)}</div></div>
+        <div><div class="rotulo">Comprometido</div><div class="valor">${milhoes(tComp)}</div></div>
+        <div><div class="rotulo">Realizado</div><div class="valor">${milhoes(tReal)}</div></div>
+        <div><div class="rotulo">Custo ao término</div><div class="valor">${milhoes(p.orc * (1 + p.desvCusto))}</div><div class="nota ${p.desvCusto > 0 ? 'ruim' : 'bom'}">${pct(p.desvCusto * 100, 1)} contra a LB</div></div>
       </div>
       <div class="tabela-envoltorio"><table class="tabela"><thead><tr><th>Pacote</th><th class="num">Custo LB</th><th class="num">Planejado até hoje</th><th class="num">Comprometido</th><th class="num">Realizado</th><th class="num">Desvio</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
   },
@@ -2015,7 +2015,7 @@ const RENDER = {
   adminFluxos() {
     return `<div class="grade-2">
       <div class="secao"><div class="secao-titulo">Solicitação de mudança</div>
-        <ul class="linha-tempo"><li><strong>Gerente do projeto abre a solicitação</strong><div class="quando">com impacto no prazo e no custo</div></li><li><strong>PMO aprova ou reprova</strong><div class="quando">a decisão fica registrada com quem decidiu</div></li><li><strong>Aprovada: gerente salva nova linha de base</strong><div class="quando">quando o impacto muda prazo ou custo</div></li></ul>
+        <ul class="linha-tempo"><li><strong>Gerente do projeto abre a solicitação</strong><div class="quando">com impacto no prazo e no custo</div></li><li><strong>PMO aprova ou reprova</strong><div class="quando">a decisão fica registrada com quem decidiu</div></li><li><strong>Aprovada com nova linha de base</strong><div class="quando">a linha de base é salva automaticamente com o número da solicitação</div></li></ul>
       </div>
       <div class="secao"><div class="secao-titulo">Status do mês</div>
         <ul class="linha-tempo"><li><strong>Gerente do projeto atualiza o avanço</strong><div class="quando">até a data de status</div></li><li><strong>PMO confere e fecha o status</strong><div class="quando">o IP do mês é calculado</div></li><li><strong>RA publicado</strong><div class="quando">na tela e em PDF</div></li></ul>
