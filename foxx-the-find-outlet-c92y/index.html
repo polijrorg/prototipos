@@ -149,12 +149,12 @@ aside .tema-aside+.rodape{margin-top:0}
 .colunas-area{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px}
 .colunas-eixo{position:relative;height:200px;font-size:11px;color:var(--tinta-3);text-align:right;font-family:'IBM Plex Mono',ui-monospace,monospace}
 .colunas-eixo span{position:absolute;right:0;transform:translateY(50%)}
-.colunas{position:relative;display:flex;align-items:flex-end;gap:12px;height:200px;border-bottom:1px solid var(--linha-forte);padding:0 6px}
+.colunas{position:relative;display:flex;align-items:flex-end;gap:6px;height:200px;border-bottom:1px solid var(--linha-forte);padding:0 6px}
 .colunas .guia{position:absolute;left:0;right:0;border-top:1px dashed var(--linha)}
 .colunas .grupo{position:relative;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:2px;height:100%}
 .colunas .grupo span{width:min(22px,42%);border-radius:4px 4px 0 0;min-height:0}
-.colunas-rot{display:flex;gap:12px;padding:6px 6px 0 78px;font-size:12px;color:var(--tinta-3)}
-.colunas-rot span{flex:1;text-align:center}
+.colunas-rot{display:flex;gap:6px;padding:6px 6px 0 78px;font-size:11px;color:var(--tinta-3)}
+.colunas-rot span{flex:1;min-width:0;text-align:center;white-space:nowrap}
 .progresso{height:10px;border-radius:5px;background:var(--gelo-2);overflow:hidden;margin:10px 0 6px}
 .progresso span{display:block;height:100%;border-radius:5px}
 .linha-tempo{position:relative;height:150px;margin:8px 4px 0}
@@ -167,7 +167,22 @@ aside .tema-aside+.rodape{margin-top:0}
 .linha-tempo .marco .haste{width:1px;background:var(--linha-forte)}
 .linha-tempo .marco .txt{font-size:12px;line-height:16px;color:var(--tinta-2);padding-top:4px}
 .linha-tempo .marco .txt strong{display:block;color:var(--tinta);font-weight:500;font-size:13px}
+.delta{display:block;font-size:12px;color:var(--tinta-2);font-family:'IBM Plex Mono',ui-monospace,monospace;margin-top:6px}
+.barras-h .v .delta{margin-top:0;font-size:11px;white-space:nowrap}
+.campo textarea{font:inherit;padding:8px 10px;border:1px solid var(--linha-forte);border-radius:6px;background:var(--superficie);color:var(--tinta);max-width:640px;min-height:140px;resize:vertical}
+.campo textarea:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px var(--gelo-2)}
+.etiqueta{display:inline-block;padding:1px 8px;border:1px solid var(--linha-forte);border-radius:6px;font-size:12px;line-height:18px;color:var(--tinta-2);background:var(--gelo);white-space:nowrap}
+.etiqueta.forte{border-color:var(--borda-botao);color:var(--azul-forte);background:var(--gelo-2)}
+.cards-nivel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.card-nivel{border:1px solid var(--linha);border-radius:10px;padding:16px 20px;background:var(--superficie);display:flex;flex-direction:column;gap:8px}
+.card-nivel.atual{border-color:var(--azul);box-shadow:0 0 0 1px var(--azul)}
+.card-nivel ul{margin:4px 0 0;padding-left:18px;font-size:14px;color:var(--tinta-2)}
+.card-nivel li{margin:4px 0}
+.feed{display:flex;flex-direction:column;gap:16px;margin-top:24px;max-width:760px}
+.feed article p{margin:8px 0 0;color:var(--tinta-2)}
+.tabela-niveis input{font:inherit;padding:6px 8px;border:1px solid var(--linha-forte);border-radius:6px;background:var(--superficie);color:var(--tinta);width:100%}
 @media (max-width:900px){
+  .cards-nivel{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .painel-grade{grid-template-columns:minmax(0,1fr)}
   .barras-h .lh{font-size:13px}
@@ -254,6 +269,37 @@ const LANCAMENTOS = [
   {d:'18/08/2026', desc:'Compra da Fiat Strada Ranch', cat:'Compra de ativo', nat:'s', v:124300, cli:'C06', at:'A03', nf:'anexada'}
 ];
 
+// Valor atual de cada ativo (cadastro manual do administrador). Liquidado = valor recebido na liquidação.
+const VALOR_HOJE = {A01:305000, A02:171200, A03:124300, A04:428500, A05:702000, A06:251000, A07:248900, A08:27960, A09:38100, A10:19600, A11:52900, A12:18700, A13:55400, A14:231500, A15:96000, A16:476000, A17:109800};
+
+/* ============ NÍVEIS DE CLIENTE: nomes, faixas e benefícios ficam só aqui ============ */
+// O nível sai da soma do valor aportado pelo cliente (valor de aquisição dos ativos vinculados). ate:null = sem teto.
+const NIVEIS = [
+  {n:1, nome:'Nível 1', de:0,       ate:100000,  beneficios:['Consulta da carteira, repasses e documentos', 'Conselhos financeiros do nível 1']},
+  {n:2, nome:'Nível 2', de:100000,  ate:500000,  beneficios:['Conselhos financeiros do nível 2', 'Resumo mensal da carteira']},
+  {n:3, nome:'Nível 3', de:500000,  ate:1500000, beneficios:['Comparativos detalhados da carteira', 'Conselhos financeiros do nível 3']},
+  {n:4, nome:'Nível 4', de:1500000, ate:null,    beneficios:['Conversa trimestral de acompanhamento', 'Conselhos financeiros do nível 4']}
+];
+
+// nivel = nível mínimo do cliente que pode ver o conselho
+const CONSELHOS = [
+  {id:'CF1', titulo:'Entenda as três situações de um ativo', d:'02/12/2026', nivel:1, texto:'Em carteira, o ativo ainda está com a gestão. Repassado, ele já foi transferido para você e aguarda a liquidação. Liquidado, o ciclo terminou e o valor foi acertado. Acompanhar essa sequência ajuda a saber o que esperar de cada ativo.'},
+  {id:'CF2', titulo:'Como ler a linha do tempo de liquidações', d:'09/12/2026', nivel:1, texto:'Cada ponto da linha do tempo é uma data combinada de liquidação ou renovação. Datas próximas umas das outras pedem mais atenção ao caixa no período. Em caso de dúvida sobre uma data, fale com a gestão antes do vencimento.'},
+  {id:'CF3', titulo:'Por que distribuir a carteira entre tipos de ativo', d:'11/12/2026', nivel:2, texto:'Ativos de tipos diferentes reagem de jeitos diferentes ao mercado. Uma carteira concentrada em um único tipo fica mais exposta às oscilações dele. Vale olhar o gráfico por tipo do seu painel de tempos em tempos.'},
+  {id:'CF4', titulo:'Renovar ou liquidar: o que observar antes da data', d:'15/12/2026', nivel:3, texto:'Antes de uma renovação, compare o valor de hoje do ativo com o valor de aquisição e veja as tendências de mercado do tipo dele. Essa conversa com a gestão deve acontecer com pelo menos duas semanas de antecedência.'},
+  {id:'CF5', titulo:'Planejamento da carteira para 2027', d:'17/12/2026', nivel:4, texto:'Para o próximo ano, a gestão vai revisar com você o calendário de liquidações e a distribuição por tipo de ativo, numa conversa dedicada no início de cada trimestre.'}
+];
+
+// pub: true = publicada para os clientes · false = rascunho
+const TENDENCIAS = [
+  {id:'T1', titulo:'Ouro segue procurado como reserva de valor', tipo:'Ouro', d:'17/12/2026', pub:true, texto:'A procura por ouro físico se manteve firme no fim do ano. Para quem já tem ouro na carteira, o momento é de acompanhar a cotação perto das datas de liquidação.'},
+  {id:'T2', titulo:'Caminhonetes usadas com boa saída no agronegócio', tipo:'Veículo', d:'10/12/2026', pub:true, texto:'O fim da safra movimentou o mercado de caminhonetes e utilitários usados no interior. Os veículos bem conservados e com documentação em dia mantêm o valor por mais tempo.'},
+  {id:'T3', titulo:'Safra de grãos 2027 com expectativa de volume alto', tipo:'Matéria-prima', d:'03/12/2026', pub:true, texto:'As primeiras projeções apontam colheita grande de soja e milho. Volume alto costuma pressionar os preços na época da colheita, o que vale considerar nas datas de liquidação do primeiro semestre.'},
+  {id:'T4', titulo:'Salas comerciais com procura em recuperação', tipo:'Imóvel', d:'26/11/2026', pub:true, texto:'A ocupação de salas comerciais nos centros voltou a subir ao longo do ano. Imóveis com matrícula atualizada e IPTU em dia têm negociação mais rápida.'},
+  {id:'T5', titulo:'Eletrônicos devem ter reajuste no primeiro trimestre', tipo:'Eletrônicos', d:'20/12/2026', pub:false, texto:'Fornecedores sinalizam reajuste de preços no início do ano. Texto em revisão antes de publicar.'},
+  {id:'T6', titulo:'Cobre com demanda industrial firme', tipo:'Matéria-prima', d:'21/12/2026', pub:false, texto:'Rascunho: completar com o comportamento do preço nas últimas semanas.'}
+];
+
 /* ============ FUNÇÕES AUXILIARES ============ */
 const parseBR = s => { const [d,m,y] = s.split('/').map(Number); return new Date(y, m-1, d); };
 const dias = s => Math.round((parseBR(s) - parseBR(HOJE)) / 86400000);
@@ -274,6 +320,31 @@ const store = (() => {
 })();
 const sessao = () => store.getItem('perfil');
 const somaAquisicoes = (ids) => ATIVOS.filter(a => ids.includes(a.cli)).reduce((t,a) => t + a.aq, 0);
+const aportado = id => ATIVOS.filter(a => a.cli === id).reduce((t,a) => t + a.aq, 0);
+const nivelDe = v => [...NIVEIS].reverse().find(n => v >= n.de);
+const nivelCli = id => nivelDe(aportado(id));
+const proxNivel = n => NIVEIS.find(x => x.n === n.n + 1);
+const faixaTxt = n => n.ate ? `${brl(n.de)} a ${brl(n.ate)}` : `acima de ${brl(n.de)}`;
+
+// situação do ativo numa data, pelas datas de aquisição, repasse e liquidação (null = ainda não adquirido)
+function estadoEm(a, data) {
+  if (parseBR(a.dAq) > data) return null;
+  if (a.sit === 'liquidado' && parseBR(a.liq) <= data) return 'liquidado';
+  if (a.rep && parseBR(a.rep.data) <= data) return 'repassado';
+  return 'carteira';
+}
+// fechamento do mês (o mês corrente fecha em HOJE)
+const fechamento = (m, y) => { const f = new Date(y, m + 1, 0), h = parseBR(HOJE); return f > h ? h : f; };
+const naData = (data, filtro) => ATIVOS.filter(a => filtro(estadoEm(a, data)));
+const sobGestao = e => e === 'carteira' || e === 'repassado';
+// variação em valor e em percentual: "▲ +R$ 56 mil · +1,7%"
+function variacao(atual, anterior) {
+  if (!anterior) return atual ? 'novo no período' : 'sem variação';
+  const d = atual - anterior;
+  if (!d) return 'sem variação';
+  const p = (d / anterior * 100).toLocaleString('pt-BR', {maximumFractionDigits:1});
+  return `${d > 0 ? '▲ +' : '▼ −'}${brlCurto(Math.abs(d))} · ${d > 0 ? '+' : '−'}${p.replace('-','')}%`;
+}
 
 function proximasDatas(limite) {
   const out = [];
@@ -417,18 +488,23 @@ function telaNovoAtivo() {
 
 function telaClientes(filtro) {
   const tipo = filtro.tipo || 'todos';
-  const lista = CLIENTES.filter(c => tipo === 'todos' || c.tipo === tipo);
+  const nivel = filtro.nivel || 'todos';
+  const lista = CLIENTES.filter(c => (tipo === 'todos' || c.tipo === tipo) && (nivel === 'todos' || String(nivelCli(c.id).n) === nivel));
   const filtros = [['todos','Todos'],['PF','Pessoa física'],['PJ','Pessoa jurídica']];
+  const filtrosNivel = [['todos','Todos os níveis'], ...NIVEIS.map(n => [String(n.n), n.nome])];
   return layoutAdmin('clientes', `
-    <div class="cabeca"><div><h1>Clientes</h1><p class="muted" style="margin:4px 0 0">${CLIENTES.length} clientes cadastrados</p></div></div>
-    <div class="filtros">${filtros.map(([k,t]) => `<a href="#/clientes?tipo=${k}" class="${tipo===k?'ativo':''}">${t}</a>`).join('')}</div>
+    <div class="cabeca"><div><h1>Clientes</h1><p class="muted" style="margin:4px 0 0">${CLIENTES.length} clientes cadastrados</p></div>
+      <a class="btn" href="#/niveis">Configurar níveis</a></div>
+    <div class="filtros" style="margin-bottom:8px">${filtros.map(([k,t]) => `<a href="#/clientes?tipo=${k}&nivel=${nivel}" class="${tipo===k?'ativo':''}">${t}</a>`).join('')}</div>
+    <div class="filtros" style="margin-top:0">${filtrosNivel.map(([k,t]) => `<a href="#/clientes?tipo=${tipo}&nivel=${k}" class="${nivel===k?'ativo':''}">${t}</a>`).join('')}</div>
     <table class="tabela-larga">
-      <thead><tr><th>Nome</th><th>Tipo</th><th>Documento</th><th class="num">Ativos</th><th class="num">Valor aportado</th></tr></thead>
-      <tbody>${lista.map(c => {
+      <thead><tr><th>Nome</th><th>Tipo</th><th>Documento</th><th>Nível</th><th class="num">Ativos</th><th class="num">Valor aportado</th></tr></thead>
+      <tbody>${lista.length ? lista.map(c => {
         const ats = ATIVOS.filter(a => a.cli === c.id);
-        return `<tr><td><a href="#/clientes/${c.id}">${c.nome}</a></td><td>${c.tipo === 'PF' ? 'Pessoa física' : 'Pessoa jurídica'}</td><td>${c.doc}</td><td class="num">${ats.length}</td><td class="num">${brl(ats.reduce((t,a)=>t+a.aq,0))}</td></tr>`;}).join('')}
+        return `<tr><td><a href="#/clientes/${c.id}">${c.nome}</a></td><td>${c.tipo === 'PF' ? 'Pessoa física' : 'Pessoa jurídica'}</td><td>${c.doc}</td><td><span class="etiqueta">${nivelCli(c.id).nome}</span></td><td class="num">${ats.length}</td><td class="num">${brl(ats.reduce((t,a)=>t+a.aq,0))}</td></tr>`;}).join('') : '<tr><td colspan="6" class="muted">Nenhum cliente com esses filtros.</td></tr>'}
       </tbody>
-    </table>`);
+    </table>
+    <div class="lista-celular so-celular">${lista.map(c => `<div class="item"><a href="#/clientes/${c.id}">${c.nome}</a><div class="muted" style="font-size:13px">${nivelCli(c.id).nome} · ${brl(aportado(c.id))}</div></div>`).join('')}</div>`);
 }
 
 function telaClienteDetalhe(id) {
@@ -440,6 +516,8 @@ function telaClienteDetalhe(id) {
     <p class="muted" style="margin:0 0 8px"><a href="#/clientes">Clientes</a> / ${c.id}</p>
     <div class="cabeca"><div><h1>${c.nome}</h1><p class="muted" style="margin:4px 0 0">${c.tipo === 'PF' ? 'Pessoa física' : 'Pessoa jurídica'} · ${c.doc}</p></div></div>
     <div class="linha-lista" style="margin-top:24px"><span class="muted">Valor aportado (soma das aquisições)</span><span>${brl(ats.reduce((t,a)=>t+a.aq,0))}</span></div>
+    <div class="linha-lista"><span class="muted">Nível</span><span style="text-align:right"><span class="etiqueta forte">${nivelCli(c.id).nome}</span>
+      <div class="muted" style="font-size:13px;margin-top:4px">${proxNivel(nivelCli(c.id)) ? `Faltam ${brl(proxNivel(nivelCli(c.id)).de - aportado(c.id))} para o ${proxNivel(nivelCli(c.id)).nome}` : 'Nível mais alto'} · <a href="#/niveis">Configurar níveis</a></div></span></div>
     <section class="secao"><h2>Ativos vinculados</h2>
       <table><thead><tr><th>Ativo</th><th>Tipo</th><th class="num">Aquisição</th><th>Situação</th></tr></thead>
       <tbody>${ats.map(a => `<tr><td><a href="#/ativos/${a.id}">${a.desc}</a></td><td>${a.tipo}</td><td class="num">${brl(a.aq)}</td><td>${sitSpan(a.sit)}</td></tr>`).join('')}</tbody></table>
@@ -493,10 +571,13 @@ function telaCliente() {
       <h1>${c.nome}</h1>
       <p class="muted" style="margin:4px 0 0">Consulta somente leitura. Para alterações, fale com a equipe de gestão.</p>
       <div class="cli-grade">
-        <section class="bloco"><h2>Seus ativos</h2>
+        <section class="bloco" style="grid-column:1 / -1"><h2>Seus ativos e quanto valem hoje</h2>
           <div class="rolagem"><table>
-            <thead><tr><th>Ativo</th><th>Tipo</th><th>Situação</th><th>Liquidação prevista</th></tr></thead>
-            <tbody>${ats.map(a => `<tr><td style="font-weight:500">${a.desc}</td><td>${a.tipo}</td><td>${sitSpan(a.sit)}</td><td class="mono">${a.liq || 'Sem previsão'}</td></tr>`).join('')}</tbody>
+            <thead><tr><th>Ativo</th><th>Tipo</th><th>Situação</th><th class="num">Aquisição</th><th class="num">Valor hoje</th><th>Liquidação prevista</th><th>Renovação</th></tr></thead>
+            <tbody>${ats.map(a => `<tr><td style="font-weight:500">${a.desc}</td><td>${a.tipo}</td><td>${sitSpan(a.sit)}</td><td class="num">${brl(a.aq)}</td>
+              <td class="num">${brl(VALOR_HOJE[a.id])}${a.sit === 'liquidado' ? '<div class="muted" style="font-size:12px">recebido na liquidação</div>' : ''}</td>
+              <td class="mono">${a.liq ? (a.sit === 'liquidado' ? `${a.liq} (feita)` : a.liq) : 'Sem previsão'}</td><td class="mono">${a.ren || 'Sem renovação'}</td></tr>`).join('')}
+              <tr><td colspan="3" style="font-weight:500">Total</td><td class="num">${brl(soma(ats))}</td><td class="num" style="font-weight:500">${brl(soma(ats, a => VALOR_HOJE[a.id]))}</td><td colspan="2"></td></tr></tbody>
           </table></div>
         </section>
         <section class="bloco"><h2>Próximas datas</h2>
@@ -509,6 +590,139 @@ function telaCliente() {
           ${ats.flatMap(a => a.docs.map(d => `<div class="linha-lista"><span>${d}<div class="muted" style="font-size:13px">${a.desc}</div></span></div>`)).join('')}
         </section>
       </div>`);
+}
+
+/* ============ NÍVEIS · ADMINISTRADOR ============ */
+function telaNiveis() {
+  return layoutAdmin('clientes', `
+    <p class="muted" style="margin:0 0 8px"><a href="#/clientes">Clientes</a> / Níveis</p>
+    <h1>Níveis de cliente</h1>
+    <p class="muted" style="margin:4px 0 24px">O nível de cada cliente sai do valor aportado com você. Ajuste o nome, a faixa e o que o pacote de cada nível libera.</p>
+    <div class="rolagem"><table class="tabela-niveis">
+      <thead><tr><th style="width:16%">Nome</th><th style="width:16%">De (R$)</th><th style="width:16%">Até (R$)</th><th>Pacote do nível</th><th class="num" style="width:10%">Clientes</th></tr></thead>
+      <tbody>${NIVEIS.map(n => `<tr>
+        <td><input value="${n.nome}" aria-label="Nome do nível ${n.n}"></td>
+        <td><input value="${n.de.toLocaleString('pt-BR')}" aria-label="Valor inicial do nível ${n.n}"></td>
+        <td><input value="${n.ate ? n.ate.toLocaleString('pt-BR') : ''}" placeholder="Sem limite" aria-label="Valor final do nível ${n.n}"></td>
+        <td><input value="${n.beneficios.join('; ')}" aria-label="Pacote do nível ${n.n}"></td>
+        <td class="num"><a href="#/clientes?tipo=todos&nivel=${n.n}">${CLIENTES.filter(c => nivelCli(c.id).n === n.n).length}</a></td></tr>`).join('')}
+      </tbody>
+    </table></div>
+    <div style="display:flex;gap:8px;margin-top:24px"><a class="btn primario" href="#/clientes">Salvar níveis</a><a class="btn" href="#/niveis">Adicionar nível</a><a class="btn" href="#/clientes">Cancelar</a></div>`);
+}
+
+/* ============ CONSELHO FINANCEIRO · ADMINISTRADOR ============ */
+function telaConselhos() {
+  const lista = ordena(CONSELHOS, 'd').reverse();
+  return layoutAdmin('conselhos', `
+    <div class="cabeca"><div><h1>Conselho financeiro</h1><p class="muted" style="margin:4px 0 0">${CONSELHOS.length} orientações publicadas para os clientes</p></div>
+      <a class="btn primario" href="#/conselhos/novo">Novo conselho</a></div>
+    <table style="margin-top:24px">
+      <thead><tr><th>Conselho</th><th>Data</th><th>Quem pode ver</th></tr></thead>
+      <tbody>${lista.map(c => `<tr><td><a href="#/conselhos/${c.id}">${c.titulo}</a><div class="muted" style="font-size:13px">${c.texto.slice(0, 90)}…</div></td><td style="white-space:nowrap">${c.d}</td>
+        <td><span class="etiqueta">${NIVEIS.find(n => n.n === c.nivel).nome} e acima</span><div class="muted" style="font-size:13px;margin-top:4px">${CLIENTES.filter(x => nivelCli(x.id).n >= c.nivel).length} clientes</div></td></tr>`).join('')}</tbody>
+    </table>`);
+}
+
+function telaConselhoForm(id) {
+  const c = CONSELHOS.find(x => x.id === id) || {titulo:'', texto:'', d:HOJE, nivel:1};
+  return layoutAdmin('conselhos', `
+    <p class="muted" style="margin:0 0 8px"><a href="#/conselhos">Conselho financeiro</a> / ${id ? 'Editar' : 'Novo'}</p>
+    <h1>${id ? 'Editar conselho' : 'Novo conselho'}</h1>
+    <p class="muted" style="margin:4px 0 32px">Escreva uma orientação simples. Ela aparece na área dos clientes do nível escolhido e dos níveis acima.</p>
+    <div class="campo"><label>Título</label><input value="${c.titulo}" placeholder="Ex.: Como acompanhar as datas de liquidação"></div>
+    <div class="grade" style="max-width:640px;gap:16px">
+      <div class="campo"><label>Data</label><input value="${c.d}"></div>
+      <div class="campo"><label>Quem pode ver</label><select>${NIVEIS.map(n => `<option ${n.n === c.nivel ? 'selected' : ''}>${n.nome} e acima</option>`).join('')}</select></div>
+    </div>
+    <div class="campo"><label>Texto</label><textarea>${c.texto}</textarea></div>
+    <div style="display:flex;gap:8px;margin-top:8px"><a class="btn primario" href="#/conselhos">Publicar conselho</a><a class="btn" href="#/conselhos">Cancelar</a></div>`);
+}
+
+/* ============ TENDÊNCIAS DE MERCADO · ADMINISTRADOR ============ */
+function telaTendencias(filtro) {
+  const st = filtro.st || 'todas';
+  const lista = ordena(TENDENCIAS.filter(t => st === 'todas' || (st === 'publicadas') === t.pub), 'd').reverse();
+  const filtros = [['todas','Todas'],['publicadas',`Publicadas (${TENDENCIAS.filter(t => t.pub).length})`],['rascunhos',`Rascunhos (${TENDENCIAS.filter(t => !t.pub).length})`]];
+  return layoutAdmin('tendencias', `
+    <div class="cabeca"><div><h1>Tendências de mercado</h1><p class="muted" style="margin:4px 0 0">O que você publica aqui aparece no feed de todos os clientes</p></div>
+      <a class="btn primario" href="#/tendencias/nova">Nova tendência</a></div>
+    <div class="filtros">${filtros.map(([k,t]) => `<a href="#/tendencias?st=${k}" class="${st===k?'ativo':''}">${t}</a>`).join('')}</div>
+    <table>
+      <thead><tr><th>Tendência</th><th>Tipo de ativo</th><th>Data</th><th>Status</th></tr></thead>
+      <tbody>${lista.map(t => `<tr><td><a href="#/tendencias/${t.id}">${t.titulo}</a></td><td>${t.tipo}</td><td>${t.d}</td><td><span class="etiqueta ${t.pub ? 'forte' : ''}">${t.pub ? 'Publicada' : 'Rascunho'}</span></td></tr>`).join('')}</tbody>
+    </table>`);
+}
+
+function telaTendenciaForm(id) {
+  const t = TENDENCIAS.find(x => x.id === id) || {titulo:'', texto:'', tipo:'Veículo', d:HOJE, pub:false};
+  const tipos = [...new Set(ATIVOS.map(a => a.tipo))];
+  return layoutAdmin('tendencias', `
+    <p class="muted" style="margin:0 0 8px"><a href="#/tendencias">Tendências de mercado</a> / ${id ? 'Editar' : 'Nova'}</p>
+    <div class="cabeca"><h1>${id ? 'Editar tendência' : 'Nova tendência'}</h1>${id ? `<span class="etiqueta ${t.pub ? 'forte' : ''}">${t.pub ? 'Publicada' : 'Rascunho'}</span>` : ''}</div>
+    <p class="muted" style="margin:4px 0 32px">Salve como rascunho para revisar depois, ou publique para todos os clientes verem.</p>
+    <div class="campo"><label>Título</label><input value="${t.titulo}" placeholder="Ex.: Ouro segue procurado como reserva de valor"></div>
+    <div class="grade" style="max-width:640px;gap:16px">
+      <div class="campo"><label>Tipo de ativo relacionado</label><select>${tipos.map(x => `<option ${x === t.tipo ? 'selected' : ''}>${x}</option>`).join('')}</select></div>
+      <div class="campo"><label>Data</label><input value="${t.d}"></div>
+    </div>
+    <div class="campo"><label>Texto</label><textarea>${t.texto}</textarea></div>
+    <div style="display:flex;gap:8px;margin-top:8px"><a class="btn primario" href="#/tendencias?st=publicadas">Publicar</a><a class="btn" href="#/tendencias?st=rascunhos">Salvar rascunho</a><a class="btn" href="#/tendencias">Cancelar</a></div>`);
+}
+
+/* ============ ÁREA DO CLIENTE · NÍVEL, CONSELHOS, TENDÊNCIAS ============ */
+const CLIENTE_DEMO = 'C12';
+
+function blocoSeuNivel(id) {
+  const v = aportado(id), n = nivelDe(v), p = proxNivel(n);
+  const prog = p ? Math.round((v - n.de) / (p.de - n.de) * 100) : 100;
+  return `
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+      <span style="font-size:22px;font-weight:500">${n.nome}</span><span class="muted mono">${brl(v)} aportados</span></div>
+    <div class="progresso" title="${prog}% do caminho até o próximo nível"><span class="cor-azul" style="width:${prog}%"></span></div>
+    <div class="muted" style="font-size:13px">${p ? `Faltam ${brl(p.de - v)} para o ${p.nome} · ${prog}% do caminho` : 'Você está no nível mais alto'}</div>
+    ${p ? `<p style="margin:16px 0 4px;font-size:14px">O ${p.nome} libera:</p><ul style="margin:0;padding-left:18px;font-size:14px;color:var(--tinta-2)">${p.beneficios.map(b => `<li>${b}</li>`).join('')}</ul>` : ''}
+    <p style="margin:12px 0 0;font-size:14px"><a href="#/cliente/niveis">Ver o pacote de cada nível</a></p>`;
+}
+
+function telaClienteNiveis() {
+  const c = cli(CLIENTE_DEMO), atual = nivelCli(c.id);
+  return layoutCliente('niveis', `
+    <h1>Seu nível</h1>
+    <p class="muted" style="margin:4px 0 0">Seu nível sobe conforme o valor aportado com a gestão. Cada nível tem um pacote com benefícios.</p>
+    <section class="bloco" style="margin-top:24px;max-width:640px">${blocoSeuNivel(c.id)}</section>
+    <div class="cards-nivel">${NIVEIS.map(n => `
+      <div class="card-nivel ${n.n === atual.n ? 'atual' : ''}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-weight:500">${n.nome}</strong>
+          ${n.n === atual.n ? '<span class="etiqueta forte">Seu nível</span>' : (n.n < atual.n ? '<span class="etiqueta">Liberado</span>' : '')}</div>
+        <div class="muted" style="font-size:13px">${faixaTxt(n)}</div>
+        <div style="font-size:13px;color:var(--tinta-3);margin-top:4px">Pacote do nível</div>
+        <ul>${n.beneficios.map(b => `<li>${b}</li>`).join('')}</ul>
+      </div>`).join('')}</div>`);
+}
+
+function telaClienteConselhos() {
+  const n = nivelCli(CLIENTE_DEMO);
+  const liberados = ordena(CONSELHOS.filter(c => c.nivel <= n.n), 'd').reverse();
+  const bloqueados = CONSELHOS.length - liberados.length;
+  return layoutCliente('conselhos', `
+    <h1>Conselho financeiro</h1>
+    <p class="muted" style="margin:4px 0 0">Orientações da gestão para simplificar o acompanhamento dos seus ativos · liberadas para o ${n.nome}</p>
+    <div class="feed">${liberados.map(c => `
+      <article class="bloco"><div class="muted" style="font-size:13px">${dataCurta(c.d)}</div><h2 style="margin:4px 0 0">${c.titulo}</h2><p>${c.texto}</p></article>`).join('')}
+      ${bloqueados ? `<p class="muted" style="font-size:14px;margin:0">Mais ${bloqueados} ${bloqueados === 1 ? 'conselho é liberado' : 'conselhos são liberados'} nos próximos níveis. <a href="#/cliente/niveis">Ver níveis</a></p>` : ''}
+    </div>`);
+}
+
+function telaClienteTendencias() {
+  const lista = ordena(TENDENCIAS.filter(t => t.pub), 'd').reverse();
+  return layoutCliente('tendencias', `
+    <h1>Tendências de mercado</h1>
+    <p class="muted" style="margin:4px 0 0">Leituras da gestão sobre o mercado de cada tipo de ativo, da mais recente para a mais antiga</p>
+    <div class="feed">${lista.map(t => `
+      <article class="bloco"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="etiqueta">${t.tipo}</span><span class="muted" style="font-size:13px">${dataCurta(t.d)}</span></div>
+        <h2 style="margin:8px 0 0">${t.titulo}</h2><p>${t.texto}</p></article>`).join('')}
+    </div>`);
 }
 
 /* ============ GRÁFICOS ============ */
@@ -537,7 +751,7 @@ function graficoBarrasH(linhas) {
     return `<div class="lh">
       <span class="r">${l.href ? `<a href="${l.href}">${l.rot}</a>` : l.rot}</span>
       <span class="trilho">${l.segs.filter(s => s.v > 0).map(s => `<span class="cor-${s.k}" style="width:${s.v/max*100}%" title="${l.rot} · ${s.t}: ${brl(s.v)}"></span>`).join('')}</span>
-      <span class="v">${brlCurto(tot)}</span></div>`;}).join('')}</div>`;
+      <span class="v">${brlCurto(tot)}${l.cmp ? `<span class="delta">${l.cmp}</span>` : ''}</span></div>`;}).join('')}</div>`;
 }
 
 // colunas por mês; grupos [{rot, vals:[...]}], series [{k, t}]
@@ -571,13 +785,27 @@ function telaPainel() {
   const prox30 = proximasDatas(30);
   const liq30 = prox30.filter(p => p.t === 'Liquidação');
 
+  // comparação: mês atual (até HOJE) contra o fechamento do mês anterior
+  const hj = parseBR(HOJE), ant = fechamento(hj.getMonth() - 1, hj.getFullYear());
+  const rotAnt = rotMes(ant.getMonth(), ant.getFullYear());
+  const vsAnt = (atual, filtro) => `<div class="delta">vs. ${rotAnt}: ${variacao(atual, soma(naData(ant, filtro)))}</div>`;
+  const aportadoAte = (lista, data) => soma(lista.filter(a => parseBR(a.dAq) <= data));
+
   const tipos = [...new Set(ATIVOS.map(a => a.tipo))]
-    .map(t => ({rot:t, segs: SITS.map(([k,tt]) => ({k, t:tt, v: soma(ATIVOS.filter(a => a.tipo === t && a.sit === k))}))}))
+    .map(t => { const l = ATIVOS.filter(a => a.tipo === t);
+      return {rot:t, cmp: variacao(soma(l), aportadoAte(l, ant)), segs: SITS.map(([k,tt]) => ({k, t:tt, v: soma(l.filter(a => a.sit === k))}))}; })
     .sort((x,y) => soma(y.segs, s => s.v) - soma(x.segs, s => s.v));
 
-  const topCli = CLIENTES.map(c => ({c, v: soma(ATIVOS.filter(a => a.cli === c.id))}))
-    .sort((x,y) => y.v - x.v).slice(0, 5)
-    .map(({c, v}) => ({rot:c.nome, href:`#/clientes/${c.id}`, segs:[{k:'azul', t:'Valor aportado', v}]}));
+  const topCli = CLIENTES.map(c => ({c, l: ATIVOS.filter(a => a.cli === c.id)}))
+    .sort((x,y) => soma(y.l) - soma(x.l)).slice(0, 5)
+    .map(({c, l}) => ({rot:c.nome, href:`#/clientes/${c.id}`, cmp: variacao(soma(l), aportadoAte(l, ant)), segs:[{k:'azul', t:'Valor aportado', v:soma(l)}]}));
+
+  // mês a mês: sob gestão no fechamento de cada mês, de mai/26 até o mês atual
+  const mesAMes = porMes({m:4, y:2026}, 8).map(g => {
+    const f = fechamento(g.m, g.y), fa = fechamento(g.m - 1, g.y);
+    return {rot:g.rot, sg: soma(naData(f, sobGestao)), sgAnt: soma(naData(fa, sobGestao)),
+      cart: soma(naData(f, e => e === 'carteira')), rep: soma(naData(f, e => e === 'repassado'))};
+  });
 
   const mesesLiq = porMes({m:11, y:2026}, 7).map(g => ({rot:g.rot, vals:[soma(vivos.filter(a => a.liq && parseBR(a.liq).getMonth() === g.m && parseBR(a.liq).getFullYear() === g.y))]}));
   const mesesCaixa = porMes({m:4, y:2026}, 8).map(g => {
@@ -586,18 +814,24 @@ function telaPainel() {
   });
 
   return layoutAdmin('painel', `
-    <div class="cabeca"><div><h1>Painel</h1><p class="muted" style="margin:4px 0 0">Visão da carteira em ${HOJE}, por valor de aquisição</p></div></div>
+    <div class="cabeca"><div><h1>Painel</h1><p class="muted" style="margin:4px 0 0">Visão da carteira em ${HOJE}, por valor de aquisição · comparação com o fechamento de ${rotAnt}</p></div></div>
     <div class="kpis">
-      <div class="kpi destaque"><div class="rot">Sob gestão</div><div class="val">${brlCurto(soma(vivos))}</div><div class="det">${vivos.length} ativos em andamento</div></div>
-      <div class="kpi"><div class="rot">Em carteira</div><div class="val">${brlCurto(soma(carteira))}</div><div class="det">${carteira.length} ativos aguardando repasse</div></div>
-      <div class="kpi"><div class="rot">Repassado a clientes</div><div class="val">${brlCurto(soma(repassados))}</div><div class="det">${repassados.length} ativos a liquidar</div></div>
+      <div class="kpi destaque"><div class="rot">Sob gestão</div><div class="val">${brlCurto(soma(vivos))}</div><div class="det">${vivos.length} ativos em andamento</div>${vsAnt(soma(vivos), sobGestao)}</div>
+      <div class="kpi"><div class="rot">Em carteira</div><div class="val">${brlCurto(soma(carteira))}</div><div class="det">${carteira.length} ativos aguardando repasse</div>${vsAnt(soma(carteira), e => e === 'carteira')}</div>
+      <div class="kpi"><div class="rot">Repassado a clientes</div><div class="val">${brlCurto(soma(repassados))}</div><div class="det">${repassados.length} ativos a liquidar</div>${vsAnt(soma(repassados), e => e === 'repassado')}</div>
       <div class="kpi"><div class="rot">Vencem em 30 dias</div><div class="val">${prox30.length}</div><div class="det">${liq30.length} liquidações · ${prox30.length - liq30.length} renovações · <a href="#/inicio">ver</a></div></div>
     </div>
     <div class="painel-grade">
+      <section class="bloco largo"><h2>Valor sob gestão mês a mês</h2><p class="sub">Soma dos ativos em carteira e repassados no fechamento de cada mês · ${rotMes(hj.getMonth(), hj.getFullYear())} até ${HOJE}</p>
+        ${graficoColunas(mesAMes.map(m => ({rot:m.rot, vals:[m.sg]})), [{k:'azul', t:'Sob gestão'}])}
+        <div class="rolagem" style="margin-top:20px"><table>
+          <thead><tr><th>Mês</th><th class="num">Sob gestão</th><th>Variação sobre o mês anterior</th><th class="num">Em carteira</th><th class="num">Repassado</th></tr></thead>
+          <tbody>${[...mesAMes].reverse().map(m => `<tr><td>${m.rot}</td><td class="num">${brl(m.sg)}</td><td class="mono">${variacao(m.sg, m.sgAnt)}</td><td class="num">${brl(m.cart)}</td><td class="num">${brl(m.rep)}</td></tr>`).join('')}</tbody>
+        </table></div></section>
       <section class="bloco largo"><h2>Distribuição da carteira por situação</h2><p class="sub">Todos os ${ATIVOS.length} ativos, somando ${brl(soma(ATIVOS))}</p>${graficoSituacao(ATIVOS)}</section>
-      <section class="bloco"><h2>Valor por tipo de ativo</h2><p class="sub">Separado por situação</p>
+      <section class="bloco"><h2>Valor por tipo de ativo</h2><p class="sub">Separado por situação · variação do valor aportado sobre ${rotAnt}</p>
         <div class="legenda">${SITS.map(([k,t]) => `<span><i class="cor-${k}"></i>${t}</span>`).join('')}</div>${graficoBarrasH(tipos)}</section>
-      <section class="bloco"><h2>Clientes com maior valor aportado</h2><p class="sub">Os 5 maiores, de ${CLIENTES.length} clientes</p>${graficoBarrasH(topCli)}</section>
+      <section class="bloco"><h2>Clientes com maior valor aportado</h2><p class="sub">Os 5 maiores, de ${CLIENTES.length} clientes · variação sobre ${rotAnt}</p>${graficoBarrasH(topCli)}</section>
       <section class="bloco"><h2>Liquidações previstas por mês</h2><p class="sub">Valor dos ativos que voltam para o caixa</p>${graficoColunas(mesesLiq, [{k:'azul', t:'Liquidações previstas'}])}</section>
       <section class="bloco"><h2>Entradas e saídas por mês</h2><p class="sub">Lançamentos do financeiro</p>${graficoColunas(mesesCaixa, [{k:'liquidado', t:'Entradas'}, {k:'saida', t:'Saídas'}])}</section>
     </div>`);
@@ -610,8 +844,10 @@ function telaClientePainel() {
   const andamento = ats.filter(a => a.sit !== 'liquidado');
   const liquidados = ats.filter(a => a.sit === 'liquidado');
   const tot = soma(ats);
-  const futuras = ordena(andamento.filter(a => a.liq && dias(a.liq) >= 0).map(a => ({d:a.liq, a})), 'd');
-  const prox = futuras[0];
+  const futuras = ordena([
+    ...andamento.filter(a => a.liq && dias(a.liq) >= 0).map(a => ({d:a.liq, t:'Liquidação', a})),
+    ...andamento.filter(a => a.ren && dias(a.ren) >= 0).map(a => ({d:a.ren, t:'Renovação', a}))], 'd');
+  const prox = futuras.find(f => f.t === 'Liquidação');
 
   const ini = parseBR('01/12/2026'), fim = parseBR('31/07/2027');
   const pos = d => (parseBR(d) - ini) / (fim - ini) * 100;
@@ -632,7 +868,7 @@ function telaClientePainel() {
     <h1>${c.nome}</h1>
     <p class="muted" style="margin:4px 0 0">Acompanhamento dos seus ativos em ${HOJE}</p>
     <div class="kpis">
-      <div class="kpi destaque"><div class="rot">Total aportado</div><div class="val">${brlCurto(tot)}</div><div class="det">${ats.length} ativos</div></div>
+      <div class="kpi destaque"><div class="rot">Total aportado</div><div class="val">${brlCurto(tot)}</div><div class="det">${ats.length} ativos · valem hoje ${brlCurto(soma(ats, a => VALOR_HOJE[a.id]))}</div></div>
       <div class="kpi"><div class="rot">Em andamento</div><div class="val">${brlCurto(soma(andamento))}</div><div class="det">${andamento.length} ativos a liquidar</div></div>
       <div class="kpi"><div class="rot">Já liquidado</div><div class="val">${brlCurto(soma(liquidados))}</div>
         <div class="progresso" title="${pct(soma(liquidados),tot)}% do total aportado"><span class="cor-liquidado" style="width:${pct(soma(liquidados),tot)}%"></span></div><div class="det">${pct(soma(liquidados),tot)}% do total aportado</div></div>
@@ -640,20 +876,21 @@ function telaClientePainel() {
     </div>
     <div class="painel-grade">
       <section class="bloco largo"><h2>Seus ativos por situação</h2><p class="sub">Soma do valor de aquisição</p>${graficoSituacao(ats)}</section>
-      <section class="bloco largo"><h2>Linha do tempo das liquidações</h2><p class="sub">Quando cada ativo em andamento deve ser liquidado</p>
+      <section class="bloco largo"><h2>Linha do tempo de liquidações e renovações</h2><p class="sub">Datas previstas para cada ativo em andamento · <a href="#/cliente">ver a lista completa</a></p>
         <div class="linha-tempo" style="margin:8px 48px 0">
           <div class="eixo"></div>
           ${meses.map(m => `<span class="mes" style="left:${m.p}%">${m.rot}</span>`).join('')}
           <span class="hoje" style="left:${pos(HOJE)}%" title="Hoje, ${HOJE}"></span>
-          ${futuras.map((f, i) => `<div class="marco" style="left:${pos(f.d)}%" title="${f.a.desc} · ${brl(f.a.aq)} · liquidação em ${f.d}">
+          ${futuras.map((f, i) => `<div class="marco" style="left:${pos(f.d)}%" title="${f.a.desc} · ${brl(f.a.aq)} · ${f.t.toLowerCase()} em ${f.d}">
             <span class="ponto cor-${f.a.sit}"></span><span class="haste" style="height:${i % 2 ? 52 : 10}px"></span>
-            <span class="txt"><strong>${f.d.slice(0,5)}</strong>${f.a.desc.split(',')[0]}</span></div>`).join('')}
+            <span class="txt"><strong>${f.d.slice(0,5)} · ${f.t}</strong>${f.a.desc.split(',')[0]}</span></div>`).join('')}
         </div>
         <div class="legenda" style="margin:4px 0 0"><span><i style="background:var(--alerta);width:3px"></i>Hoje</span>${SITS.slice(0,2).map(([k,t]) => `<span><i class="cor-${k}" style="border-radius:50%"></i>${t}</span>`).join('')}</div>
       </section>
+      <section class="bloco"><h2>Seu nível</h2><p class="sub">Sobe conforme o valor aportado com a gestão</p>${blocoSeuNivel(c.id)}</section>
       <section class="bloco"><h2>Valor por tipo de ativo</h2><p class="sub">Separado por situação</p>
         <div class="legenda">${SITS.map(([k,t]) => `<span><i class="cor-${k}"></i>${t}</span>`).join('')}</div>${graficoBarrasH(tipos)}</section>
-      <section class="bloco"><h2>Prazo de cada ativo</h2><p class="sub">Da aquisição até a liquidação prevista</p>
+      <section class="bloco largo"><h2>Prazo de cada ativo</h2><p class="sub">Da aquisição até a liquidação prevista</p>
         ${ats.map(a => `<div style="padding:8px 0;border-bottom:1px solid var(--linha)">
           <div style="display:flex;justify-content:space-between;gap:12px;font-size:14px"><span>${a.desc.split(',')[0]}</span><span class="mono">${prazo(a)}%</span></div>
           <div class="progresso" style="margin:6px 0 2px" title="${a.desc} · ${prazo(a)}% do prazo"><span class="cor-${a.sit}" style="width:${prazo(a)}%"></span></div>
@@ -668,7 +905,7 @@ function layoutCliente(ativa, conteudo) {
   <div class="cli">
     <header class="cli-topo">
       <div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap"><div class="marca">Carteira<span class="ponto">.</span></div>
-        <nav class="cli-abas">${aba('painel','#/cliente/painel','Painel')}${aba('ativos','#/cliente','Meus ativos')}</nav></div>
+        <nav class="cli-abas">${aba('painel','#/cliente/painel','Painel')}${aba('ativos','#/cliente','Meus ativos')}${aba('conselhos','#/cliente/conselhos','Conselho financeiro')}${aba('tendencias','#/cliente/tendencias','Tendências')}${aba('niveis','#/cliente/niveis','Seu nível')}</nav></div>
       <div class="acoes">${btnTema()}<a class="btn" href="#/entrar" onclick="store.clear()">Sair</a></div>
     </header>
     <div class="cli-corpo">${conteudo}</div>
@@ -695,6 +932,8 @@ function layoutAdmin(ativa, conteudo) {
       ${item('ativos','#/ativos','Ativos')}
       ${item('clientes','#/clientes','Clientes')}
       ${item('financeiro','#/financeiro','Financeiro e notas')}
+      ${item('conselhos','#/conselhos','Conselho financeiro')}
+      ${item('tendencias','#/tendencias','Tendências de mercado')}
       <div class="tema-aside">${btnTema()}</div>
       <div class="rodape">Felipe · <a href="#/entrar" onclick="store.clear()" style="font-size:13px">Sair</a></div>
     </aside>
@@ -710,12 +949,23 @@ function rota(rolar = true) {
   const q = Object.fromEntries(new URLSearchParams(query || ''));
 
   if (!perfil && caminho !== '/entrar') { location.hash = '#/entrar'; return; }
-  if (perfil === 'cliente' && caminho !== '/cliente' && caminho !== '/cliente/painel') { location.hash = '#/cliente/painel'; return; }
+  const rotasCliente = ['/cliente', '/cliente/painel', '/cliente/conselhos', '/cliente/tendencias', '/cliente/niveis'];
+  if (perfil === 'cliente' && !rotasCliente.includes(caminho)) { location.hash = '#/cliente/painel'; return; }
 
   let html;
   if (caminho === '/entrar') html = telaEntrar();
   else if (caminho === '/painel') html = telaPainel();
   else if (caminho === '/cliente/painel') html = telaClientePainel();
+  else if (caminho === '/cliente/conselhos') html = telaClienteConselhos();
+  else if (caminho === '/cliente/tendencias') html = telaClienteTendencias();
+  else if (caminho === '/cliente/niveis') html = telaClienteNiveis();
+  else if (caminho === '/niveis') html = telaNiveis();
+  else if (caminho === '/conselhos') html = telaConselhos();
+  else if (caminho === '/conselhos/novo') html = telaConselhoForm(null);
+  else if (caminho.startsWith('/conselhos/')) html = telaConselhoForm(caminho.split('/')[2]);
+  else if (caminho === '/tendencias') html = telaTendencias(q);
+  else if (caminho === '/tendencias/nova') html = telaTendenciaForm(null);
+  else if (caminho.startsWith('/tendencias/')) html = telaTendenciaForm(caminho.split('/')[2]);
   else if (caminho === '/inicio') html = telaInicio();
   else if (caminho === '/ativos') html = telaAtivos(q);
   else if (caminho === '/ativos/novo') html = telaNovoAtivo();
